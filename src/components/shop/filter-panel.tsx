@@ -15,7 +15,7 @@ type Option = { value: string; label: string; count: number };
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset className="border-t border-line pt-4 first:border-0 first:pt-0">
-      <legend className="mb-2.5 text-[14px] font-semibold tracking-tight">{title}</legend>
+      <legend className="mb-2.5 text-[14px] font-medium tracking-tight">{title}</legend>
       {children}
     </fieldset>
   );
@@ -96,7 +96,7 @@ export function FilterPanel({
                 href={`/${lang}/catalog${filtersToQuery({ ...filters, category: undefined, page: 1 })}`}
                 scroll={false}
                 className={`flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1 text-[13px] hover:bg-tint ${
-                  !filters.category ? "bg-tint font-medium text-brand" : ""
+                  !filters.category ? "bg-tint font-normal text-brand" : ""
                 }`}
               >
                 <LayersIcon width={18} height={18} />
@@ -110,7 +110,7 @@ export function FilterPanel({
                   scroll={false}
                   aria-current={filters.category === c.slug}
                   className={`flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1 text-[13px] hover:bg-tint ${
-                    filters.category === c.slug ? "bg-tint font-medium text-brand" : ""
+                    filters.category === c.slug ? "bg-tint font-normal text-brand" : ""
                   }`}
                 >
                   <CategoryIcon name={c.icon} width={18} height={18} />
@@ -190,7 +190,7 @@ export function FilterPanel({
         <Link
           href={`/${lang}/catalog`}
           scroll={false}
-          className="press flex h-10 items-center justify-center rounded-xl border border-line text-sm font-medium text-ink hover:border-brand hover:text-brand"
+          className="press flex h-10 items-center justify-center rounded-xl border border-line text-sm font-normal text-ink hover:border-brand hover:text-brand"
         >
           {d.reset}
         </Link>

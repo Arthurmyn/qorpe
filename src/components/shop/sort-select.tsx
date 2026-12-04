@@ -27,7 +27,7 @@ export function SortSelect({ lang, filters }: { lang: Locale; filters: CatalogFi
             router.push(`/${lang}/catalog${filtersToQuery({ ...filters, sort: e.target.value as Sort, page: 1 })}`, { scroll: false }),
           )
         }
-        className="h-10 rounded-xl border border-line bg-white px-3 text-sm font-medium text-ink outline-none transition-[border-color,box-shadow] duration-150 focus:border-brand focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
+        className="h-10 rounded-xl border border-line bg-white px-3 text-sm font-normal text-ink outline-none transition-[border-color,box-shadow] duration-150 focus:border-brand focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
       >
         {SORTS.map((s) => (
           <option key={s} value={s}>

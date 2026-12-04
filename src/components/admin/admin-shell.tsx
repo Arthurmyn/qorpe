@@ -3,30 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { logout } from "@/app/(admin)/admin/actions";
+import { logout } from "@/app/(admin)/aikerrim/actions";
 import {
   ArrowLeftIcon,
   BoxIcon,
-  ChartIcon,
   CloseIcon,
   ExternalIcon,
   GearIcon,
-  HomeIcon,
   LayersIcon,
   MenuIcon,
-  ReceiptIcon,
-  UsersIcon,
 } from "@/components/icons";
 import { Logo } from "@/components/logo";
 
 const NAV = [
-  { href: "/admin", label: "Обзор", icon: HomeIcon, exact: true },
-  { href: "/admin/products", label: "Товары", icon: BoxIcon },
-  { href: "/admin/categories", label: "Категории", icon: LayersIcon },
-  { href: "/admin/orders", label: "Заказы", icon: ReceiptIcon, badge: true },
-  { href: "/admin/clients", label: "Клиенты", icon: UsersIcon },
-  { href: "/admin/analytics", label: "Аналитика", icon: ChartIcon },
-  { href: "/admin/settings", label: "Настройки", icon: GearIcon },
+  { href: "/aikerrim/products", label: "Товары", icon: BoxIcon },
+  { href: "/aikerrim/categories", label: "Категории", icon: LayersIcon },
+  { href: "/aikerrim/settings", label: "Настройки", icon: GearIcon },
 ] as const;
 
 function NavList({ newOrders, onNavigate }: { newOrders: number; onNavigate?: () => void }) {
@@ -42,14 +34,14 @@ function NavList({ newOrders, onNavigate }: { newOrders: number; onNavigate?: ()
             href={item.href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
-            className={`press group flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
+            className={`press group flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-normal transition-colors ${
               active ? "bg-tint text-brand" : "text-muted hover:bg-page hover:text-ink"
             }`}
           >
             <Icon width={19} height={19} className={active ? "text-brand" : "text-muted group-hover:text-ink"} />
             <span className="flex-1">{item.label}</span>
             {"badge" in item && newOrders > 0 && (
-              <span className="tabular flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-xs font-medium text-white">
+              <span className="tabular flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-xs font-normal text-white">
                 {newOrders}
               </span>
             )}
@@ -63,19 +55,19 @@ function NavList({ newOrders, onNavigate }: { newOrders: number; onNavigate?: ()
 function SidebarBody({ newOrders, onNavigate }: { newOrders: number; onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
-      <div className="px-5 pb-5 pt-5">
+      <div className="px-6 pb-5 pt-6">
         <Logo />
-        <p className="mt-1 pl-10 text-xs text-muted">Панель управления</p>
+        <p className="mt-1 pl-1 text-xs text-muted">Панель управления</p>
       </div>
-      <div className="flex-1 overflow-y-auto px-3">
+      <div className="flex-1 overflow-y-auto px-4">
         <NavList newOrders={newOrders} onNavigate={onNavigate} />
       </div>
-      <div className="mt-4 flex flex-col gap-0.5 border-t border-line p-3">
+      <div className="mt-4 flex flex-col gap-0.5 border-t border-line p-4">
         <a
           href="/"
           target="_blank"
           rel="noreferrer"
-          className="press flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted hover:bg-page hover:text-ink"
+          className="press flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-normal text-muted hover:bg-page hover:text-ink"
         >
           <ExternalIcon width={19} height={19} className="text-muted" />
           Открыть сайт
@@ -83,7 +75,7 @@ function SidebarBody({ newOrders, onNavigate }: { newOrders: number; onNavigate?
         <form action={logout}>
           <button
             type="submit"
-            className="press flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted hover:bg-page hover:text-ink"
+            className="press flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-normal text-muted hover:bg-page hover:text-ink"
           >
             <ArrowLeftIcon width={19} height={19} className="text-muted" />
             Выйти
@@ -130,7 +122,7 @@ export function AdminShell({ newOrders, children }: { newOrders: number; childre
         </button>
         <Logo />
         {newOrders > 0 && (
-          <Link href="/admin/orders?status=NEW" className="tabular ml-auto rounded-full bg-brand px-3 py-1 text-xs font-medium text-white">
+          <Link href="/aikerrim/orders?status=NEW" className="tabular ml-auto rounded-full bg-brand px-3 py-1 text-xs font-normal text-white">
             Новых заказов: {newOrders}
           </Link>
         )}

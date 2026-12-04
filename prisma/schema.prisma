@@ -115,3 +115,9 @@ model Banner {
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+/// Key/value site settings editable in the admin (contacts). Env vars remain the fallback.
+model SiteSetting {
+  key   String @id
+  value String
+}

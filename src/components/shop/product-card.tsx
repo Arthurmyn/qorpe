@@ -25,15 +25,15 @@ export function ProductCard({ product, lang, priority = false }: { product: Prod
               className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-4xl font-bold text-line">Q</div>
+            <div className="flex h-full items-center justify-center text-4xl font-semibold text-line">Q</div>
           )}
           {onSale && (
-            <span className="tabular absolute bottom-1 left-[7px] flex h-[22px] items-center rounded-lg bg-sale px-2 text-sm font-semibold leading-none text-white">
+            <span className="tabular absolute bottom-1 left-[7px] flex h-[22px] items-center rounded-lg bg-sale px-2 text-sm font-medium leading-none text-white">
               −{product.discount}%
             </span>
           )}
           {product.badge && (
-            <span className="absolute left-[7px] top-[7px] rounded-md bg-navy px-2 py-1 text-xs font-medium leading-none text-white">
+            <span className="absolute left-[7px] top-[7px] rounded-md bg-navy px-2 py-1 text-xs font-normal leading-none text-white">
               {product.badge}
             </span>
           )}
@@ -41,13 +41,13 @@ export function ProductCard({ product, lang, priority = false }: { product: Prod
 
         <div className="flex flex-1 flex-col gap-0.5 pt-2.5">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="tabular text-[15px] font-semibold leading-6 tracking-tight text-price">{formatPrice(product.price)}</span>
+            <span className="tabular text-[15px] font-medium leading-6 tracking-tight text-price">{formatPrice(product.price)}</span>
             {onSale && product.oldPrice && (
               <s className="tabular text-sm text-muted">{formatPrice(product.oldPrice)}</s>
             )}
           </div>
           <h3 className="mt-0.5 line-clamp-2 text-base leading-[1.3] text-ink">{product.title}</h3>
-          <p className={`mt-auto flex items-center gap-1.5 pt-1 text-xs font-medium ${product.inStock ? "text-ok" : "text-muted"}`}>
+          <p className={`mt-auto flex items-center gap-1.5 pt-1 text-xs font-normal ${product.inStock ? "text-ok" : "text-muted"}`}>
             <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${product.inStock ? "bg-ok" : "bg-muted"}`} />
             {product.inStock ? d.inStock : d.outOfStock}
           </p>
@@ -68,7 +68,7 @@ export function ProductGrid({ children, dense = false }: { children: React.React
   return (
     <div
       className={`grid grid-cols-2 gap-x-2.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 ${
-        dense ? "lg:grid-cols-3 xl:grid-cols-4" : "lg:grid-cols-4 xl:grid-cols-6"
+        dense ? "lg:grid-cols-3 xl:grid-cols-4" : "lg:grid-cols-3 xl:grid-cols-4"
       }`}
     >
       {children}

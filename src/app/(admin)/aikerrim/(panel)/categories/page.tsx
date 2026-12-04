@@ -24,7 +24,7 @@ function IconSelect({ defaultValue = "", label }: { defaultValue?: string; label
   );
 }
 
-export default async function CategoriesPage({ searchParams }: PageProps<"/admin/categories">) {
+export default async function CategoriesPage({ searchParams }: PageProps<"/aikerrim/categories">) {
   await requireAdmin();
   const sp = await searchParams;
   const errorCode = first(sp.error);

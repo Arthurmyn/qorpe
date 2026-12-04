@@ -11,7 +11,7 @@ const LIMIT = 500;
 
 type Client = { phone: string; name: string; city: string; orders: number; spent: number; last: Date };
 
-export default async function ClientsPage({ searchParams }: PageProps<"/admin/clients">) {
+export default async function ClientsPage({ searchParams }: PageProps<"/aikerrim/clients">) {
   await requireAdmin();
   const sp = await searchParams;
   const q = (first(sp.q) ?? "").trim().toLowerCase().slice(0, 80);
@@ -46,7 +46,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
       <form role="search" className="mb-4 flex gap-2">
         <input name="q" defaultValue={q} placeholder="Имя или телефон" aria-label="Поиск клиента" className={`${ui.input} max-w-sm`} />
         <button className={ui.secondary}>Найти</button>
-        {q && <Link href="/admin/clients" className={ui.ghost}>Сбросить</Link>}
+        {q && <Link href="/aikerrim/clients" className={ui.ghost}>Сбросить</Link>}
       </form>
 
       <Panel flush>
@@ -72,13 +72,13 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
               <tbody className="divide-y divide-line">
                 {clients.map((c) => (
                   <tr key={c.phone} className="transition-colors hover:bg-page/50">
-                    <td className={`${ui.td} font-medium text-navy`}>{c.name}</td>
+                    <td className={`${ui.td} font-normal text-navy`}>{c.name}</td>
                     <td className={`${ui.td} tabular`}>+{c.phone}</td>
                     <td className={`${ui.td} text-muted`}>{c.city || "—"}</td>
                     <td className={`${ui.td} tabular`}>
-                      <Link href={`/admin/orders?q=${c.phone}`} className="font-medium text-brand hover:underline">{c.orders}</Link>
+                      <Link href={`/aikerrim/orders?q=${c.phone}`} className="font-normal text-brand hover:underline">{c.orders}</Link>
                     </td>
-                    <td className={`${ui.td} tabular font-medium text-navy`}>{formatPrice(c.spent)}</td>
+                    <td className={`${ui.td} tabular font-normal text-navy`}>{formatPrice(c.spent)}</td>
                     <td className={`${ui.td} tabular whitespace-nowrap text-muted`}>{formatDateTime(c.last)}</td>
                     <td className={ui.td}><Contact phone={c.phone} name={c.name} /></td>
                   </tr>
@@ -88,10 +88,10 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
             <ul className="divide-y divide-line md:hidden">
               {clients.map((c) => (
                 <li key={c.phone} className="p-3">
-                  <p className="text-sm font-medium text-navy">{c.name}</p>
+                  <p className="text-sm font-normal text-navy">{c.name}</p>
                   <p className="tabular text-xs text-muted">+{c.phone}{c.city ? ` · ${c.city}` : ""}</p>
                   <p className="tabular mt-1 text-xs text-muted">
-                    Заказов: <Link href={`/admin/orders?q=${c.phone}`} className="font-medium text-brand">{c.orders}</Link> · {formatPrice(c.spent)}
+                    Заказов: <Link href={`/aikerrim/orders?q=${c.phone}`} className="font-normal text-brand">{c.orders}</Link> · {formatPrice(c.spent)}
                   </p>
                   <div className="mt-2"><Contact phone={c.phone} name={c.name} /></div>
                 </li>

@@ -35,7 +35,7 @@ export function StoreLogo({ className = "", tone = "brand", compact = false }: {
         />
       </span>
       <span
-        className={`font-sans font-bold leading-none tracking-[-0.03em] ${
+        className={`font-sans font-semibold leading-none tracking-[-0.03em] ${
           compact ? "text-[22px]" : "text-[30px] max-lg:text-[24px]"
         } ${
           tone === "light" ? "text-white" : "text-brand"

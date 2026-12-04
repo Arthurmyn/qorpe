@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
+export default function AdminRootLayout({ children }: LayoutProps<"/aikerrim">) {
   return (
     <html lang="ru" className="h-full antialiased">
       <body className="theme-admin min-h-full">{children}</body>

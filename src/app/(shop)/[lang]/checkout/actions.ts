@@ -25,6 +25,10 @@ async function throttled(): Promise<boolean> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
   const now = Date.now();
+  if (recent.size > 5000) {
+    for (const [k, v] of recent) if (v.every((t) => now - t >= WINDOW_MS)) recent.delete(k);
+    if (recent.size > 5000) recent.clear();
+  }
   const hits = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
   if (hits.length >= MAX_ORDERS_PER_WINDOW) {
     recent.set(ip, hits);

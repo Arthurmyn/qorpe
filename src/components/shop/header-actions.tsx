@@ -13,7 +13,7 @@ function Counter({ value }: { value: number }) {
   return (
     <span
       key={value}
-      className="animate-pop absolute -right-3 -top-2 min-w-5 rounded-full bg-sale px-1 text-center text-[12px] font-semibold leading-5 text-white lg:-right-[17px] lg:-top-1.5"
+      className="animate-pop absolute -right-3 -top-2 min-w-5 rounded-full bg-sale px-1 text-center text-[12px] font-medium leading-5 text-white lg:-right-[17px] lg:-top-1.5"
     >
       {value > 99 ? "99+" : value}
     </span>
@@ -35,14 +35,14 @@ export function HeaderActions({ lang }: { lang: Locale }) {
           <HeartIcon width={22} height={22} strokeWidth={1.9} className="lg:h-6 lg:w-6" />
           <Counter value={favorites.length} />
         </span>
-        <span className="hidden text-xs font-medium sm:block">{d.favorites}</span>
+        <span className="hidden text-xs font-normal sm:block">{d.favorites}</span>
       </Link>
       <Link href={`/${lang}/cart`} className={item} aria-label={d.cart}>
         <span className="relative">
           <CartIcon width={22} height={22} strokeWidth={1.9} className="lg:h-6 lg:w-6" />
           <Counter value={cart} />
         </span>
-        <span className="hidden text-xs font-medium sm:block">{d.cart}</span>
+        <span className="hidden text-xs font-normal sm:block">{d.cart}</span>
       </Link>
     </nav>
   );

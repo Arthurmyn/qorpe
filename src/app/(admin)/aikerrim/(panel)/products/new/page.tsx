@@ -21,7 +21,7 @@ export default async function NewProductPage() {
           <EmptyState
             title="Сначала создайте категорию"
             description="Каждый товар относится к категории. Можно добавить стандартный набор одной кнопкой."
-            action={<Link href="/admin/categories" className={ui.primary}>Перейти к категориям</Link>}
+            action={<Link href="/aikerrim/categories" className={ui.primary}>Перейти к категориям</Link>}
           />
         </Panel>
       </>

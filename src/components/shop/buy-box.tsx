@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CheckIcon, MinusIcon, PlusIcon, WhatsAppIcon } from "@/components/icons";
+import { MinusIcon, PhoneIcon, PlusIcon, WhatsAppIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { addToCart } from "@/lib/client/cart";
@@ -20,9 +19,8 @@ type BuyProduct = {
   stock: number;
 };
 
-export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale }) {
+export function BuyBox({ product, lang, whatsapp, phone }: { product: BuyProduct; lang: Locale; whatsapp: string | null; phone: string | null }) {
   const d = getDictionary(lang);
-  const router = useRouter();
   const [size, setSize] = useState<string | null>(product.sizes.length === 1 ? product.sizes[0] : null);
   const [needSize, setNeedSize] = useState(false);
   const [qty, setQty] = useState(1);
@@ -31,7 +29,7 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
 
   const maxQty = Math.min(99, Math.max(product.stock, 1));
   const inStock = product.stock > 0;
-  const waConfigured = whatsappLink("x") !== null;
+  const waConfigured = whatsapp !== null;
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -56,13 +54,10 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
     timer.current = window.setTimeout(() => setJustAdded(false), 1800);
   }
 
-  function onBuyNow() {
-    if (add()) router.push(`/${lang}/checkout`);
-  }
 
   function ask() {
     const text = `${product.title}${size ? ` (${size})` : ""}\n${window.location.href}`;
-    const link = whatsappLink(text);
+    const link = whatsappLink(whatsapp, text);
     if (link) window.open(link, "_blank", "noopener,noreferrer");
   }
 
@@ -70,12 +65,12 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
     <div className="space-y-5">
       {product.sizes.length > 0 && (
         <fieldset>
-          <legend className="mb-2 text-sm font-medium">{d.size}</legend>
+          <legend className="mb-2 text-sm font-normal">{d.size}</legend>
           <div className="flex flex-wrap gap-2">
             {product.sizes.map((s) => (
               <label
                 key={s}
-                className={`press cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-medium has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
+                className={`press cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-normal has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
                   size === s ? "border-brand bg-tint text-brand" : "border-line bg-white hover:border-muted"
                 }`}
               >
@@ -95,7 +90,7 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
             ))}
           </div>
           {needSize && (
-            <p role="alert" className="mt-2 text-sm font-medium text-sale">
+            <p role="alert" className="mt-2 text-sm font-normal text-sale">
               {d.selectSize}
             </p>
           )}
@@ -103,18 +98,18 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
       )}
 
       <div>
-        <p className="mb-2 text-sm font-medium">{d.quantity}</p>
+        <p className="mb-2 text-sm font-normal">{d.quantity}</p>
         <div className="inline-flex items-center rounded-xl border border-line bg-white">
           <button
             type="button"
             aria-label={d.decrease}
             disabled={qty <= 1}
             onClick={() => setQty((q) => Math.max(1, q - 1))}
-            className="press flex h-11 w-11 items-center justify-center rounded-l-xl hover:bg-tint disabled:opacity-35"
+            className="press flex h-11 w-11 items-center justify-center rounded-l-xl hover:bg-tint disabled:opacity-100 disabled:text-muted"
           >
             <MinusIcon width={18} height={18} />
           </button>
-          <span className="tabular w-10 text-center font-medium" aria-live="polite">
+          <span className="tabular w-10 text-center font-normal" aria-live="polite">
             {qty}
           </span>
           <button
@@ -122,64 +117,59 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
             aria-label={d.increase}
             disabled={qty >= maxQty}
             onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
-            className="press flex h-11 w-11 items-center justify-center rounded-r-xl hover:bg-tint disabled:opacity-35"
+            className="press flex h-11 w-11 items-center justify-center rounded-r-xl hover:bg-tint disabled:opacity-100 disabled:text-muted"
           >
             <PlusIcon width={18} height={18} />
           </button>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={onAdd}
-          disabled={!inStock}
-          className={`press flex h-12 min-w-0 flex-[1_1_100%] items-center justify-center gap-2 rounded-xl px-6 font-medium text-white disabled:cursor-not-allowed disabled:bg-line disabled:text-muted ${
-            justAdded ? "bg-ok" : "bg-brand hover:bg-brand-dark"
-          }`}
-        >
-          {justAdded ? (
-            <>
-              <CheckIcon width={20} height={20} className="animate-pop" />
-              {d.added}
-            </>
-          ) : inStock ? (
-            d.addToCart
-          ) : (
-            d.outOfStock
-          )}
-        </button>
-        {inStock && (
+      <div className="space-y-2">
+        {waConfigured && (
           <button
             type="button"
-            onClick={onBuyNow}
-            className="press h-12 flex-1 rounded-xl bg-tint px-4 font-medium text-brand hover:bg-[#f6dde2]"
+            onClick={ask}
+            className="press flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-[15px] font-medium text-white hover:bg-brand-dark"
           >
-            {d.buyNow}
+            <WhatsAppIcon width={20} height={20} />
+            {d.writeWhatsApp}
           </button>
         )}
-        <FavoriteButton
-          productId={product.id}
-          addLabel={d.addToFavorites}
-          removeLabel={d.removeFromFavorites}
-          className="!h-12 !w-12 border border-line"
-        />
+        {phone && (
+          <a
+            href={`tel:${phone}`}
+            className="press flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-6 text-[15px] font-medium text-ink hover:border-brand hover:text-brand"
+          >
+            <PhoneIcon width={19} height={19} />
+            {d.call}
+          </a>
+        )}
+        <div className="flex items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={onAdd}
+            disabled={!inStock}
+            className={`press h-10 flex-1 rounded-xl text-[15px] font-normal hover:bg-page disabled:cursor-not-allowed disabled:text-muted ${
+              justAdded ? "text-ok" : "text-ink"
+            }`}
+          >
+            {justAdded ? d.added : inStock ? d.addToCart : d.outOfStock}
+          </button>
+          <FavoriteButton
+            productId={product.id}
+            addLabel={d.addToFavorites}
+            removeLabel={d.removeFromFavorites}
+            className="!h-10 !w-10 border border-line"
+          />
+        </div>
+        {justAdded && (
+          <p className="animate-fade-in text-sm text-muted">
+            <Link href={`/${lang}/cart`} className="font-normal text-brand hover:underline">
+              {d.goToCart}
+            </Link>
+          </p>
+        )}
       </div>
-
-      {justAdded && (
-        <p className="animate-fade-in text-sm text-muted">
-          <Link href={`/${lang}/cart`} className="font-medium text-brand hover:underline">
-            {d.goToCart}
-          </Link>
-        </p>
-      )}
-
-      {waConfigured && (
-        <button type="button" onClick={ask} className="press flex items-center gap-2 text-sm font-medium text-muted hover:text-ink">
-          <WhatsAppIcon width={20} height={20} className="text-[#1ea952]" />
-          {d.writeWhatsApp}
-        </button>
-      )}
     </div>
   );
 }

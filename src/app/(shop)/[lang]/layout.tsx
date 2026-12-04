@@ -45,7 +45,7 @@ export default async function ShopLayout({ children, params }: LayoutProps<"/[la
       <body className="theme-shop flex min-h-full flex-col">
         <a
           href="#content"
-          className="sr-only z-50 rounded-lg bg-brand px-4 py-2 font-medium text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+          className="sr-only z-50 rounded-lg bg-brand px-4 py-2 font-normal text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
         >
           {getDictionary(lang).skipToContent}
         </a>

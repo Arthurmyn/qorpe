@@ -73,11 +73,11 @@ async function Home({ lang }: { lang: Locale }) {
 
         <section aria-labelledby="popular-heading" className="lg:!mt-[30px]">
           <div className="mb-3 flex items-baseline justify-between gap-4 lg:mb-[18px]">
-            <h2 id="popular-heading" className="text-2xl font-semibold leading-[34px] tracking-[-0.01em] sm:text-[28px]">
+            <h2 id="popular-heading" className="text-2xl font-medium leading-[34px] tracking-[-0.01em] sm:text-[28px]">
               {d.popular}
             </h2>
             {products.length > 0 && (
-              <Link href={`/${lang}/catalog`} className="press flex shrink-0 items-center gap-2 rounded-lg py-2 text-[15px] font-medium text-brand hover:underline">
+              <Link href={`/${lang}/catalog`} className="press flex shrink-0 items-center gap-2 rounded-lg py-2 text-[15px] font-normal text-brand hover:underline">
                 {d.viewAll}
                 <ArrowRightIcon width={18} height={18} strokeWidth={2.2} />
               </Link>

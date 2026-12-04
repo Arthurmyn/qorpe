@@ -27,10 +27,9 @@ export async function Header({ lang }: { lang: Locale }) {
           <SearchBox lang={lang} recommended={recommended} />
         </div>
 
-        <div className="col-start-3 row-start-1 flex items-center gap-0.5 lg:col-start-4 lg:ml-5">
+        <div className="col-start-3 row-start-1 flex items-center gap-1 lg:col-start-4 lg:ml-4 lg:gap-5">
           <HeaderActions lang={lang} />
-          {/* On desktop the switcher lives in the footer so the header stays as designed. */}
-          <LangSwitcher lang={lang} className="lg:hidden" />
+          <LangSwitcher lang={lang} />
         </div>
       </div>
     </header>

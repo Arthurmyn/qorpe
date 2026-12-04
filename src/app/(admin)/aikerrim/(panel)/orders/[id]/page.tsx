@@ -12,7 +12,7 @@ import { updateOrderStatus } from "../../../actions";
 
 export const metadata = { title: "Заказ" };
 
-export default async function OrderPage({ params, searchParams }: PageProps<"/admin/orders/[id]">) {
+export default async function OrderPage({ params, searchParams }: PageProps<"/aikerrim/orders/[id]">) {
   await requireAdmin();
   const { id: idRaw } = await params;
   const sp = await searchParams;
@@ -28,7 +28,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ad
   return (
     <div>
       <p className="mb-2 text-sm">
-        <Link href="/admin/orders" className="font-medium text-brand hover:underline">← Все заказы</Link>
+        <Link href="/aikerrim/orders" className="font-normal text-brand hover:underline">← Все заказы</Link>
       </p>
       <PageHeader
         title={`Заказ №${order.id}`}
@@ -47,17 +47,17 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ad
                   {item.imageKey && <Image src={imageUrl(item.imageKey)} alt="" fill sizes="48px" unoptimized className="object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-sm font-medium text-navy">{item.title}</p>
+                  <p className="line-clamp-2 text-sm font-normal text-navy">{item.title}</p>
                   {item.size && <p className="text-xs text-muted">Размер: {item.size}</p>}
                   <p className="tabular text-xs text-muted">{item.qty} × {formatPrice(item.price)}</p>
                 </div>
-                <p className="tabular text-sm font-medium text-navy">{formatPrice(item.price * item.qty)}</p>
+                <p className="tabular text-sm font-normal text-navy">{formatPrice(item.price * item.qty)}</p>
               </li>
             ))}
           </ul>
           <div className="flex items-center justify-between border-t border-line px-4 py-3">
-            <span className="text-sm font-medium text-muted">Итого</span>
-            <span className="tabular text-xl font-semibold text-navy">{formatPrice(order.total)}</span>
+            <span className="text-sm font-normal text-muted">Итого</span>
+            <span className="tabular text-xl font-medium text-navy">{formatPrice(order.total)}</span>
           </div>
         </Panel>
 
@@ -66,11 +66,11 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ad
             <dl className="space-y-3 text-sm">
               <div>
                 <dt className="text-xs text-muted">Имя</dt>
-                <dd className="font-medium text-navy">{order.name}</dd>
+                <dd className="font-normal text-navy">{order.name}</dd>
               </div>
               <div>
                 <dt className="text-xs text-muted">Телефон</dt>
-                <dd className="tabular font-medium text-navy">+{order.phone}</dd>
+                <dd className="tabular font-normal text-navy">+{order.phone}</dd>
               </div>
               {order.city && (
                 <div>

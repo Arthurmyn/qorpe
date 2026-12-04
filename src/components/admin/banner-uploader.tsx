@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { addBanners } from "@/app/(admin)/admin/actions";
+import { addBanners } from "@/app/(admin)/aikerrim/actions";
 import { PlusIcon } from "@/components/icons";
 import { ui } from "@/components/admin/ui";
 
@@ -22,7 +22,7 @@ export function BannerUploader() {
     try {
       const body = new FormData();
       list.slice(0, 10).forEach((f) => body.append("files", f));
-      const res = await fetch("/admin/api/upload", { method: "POST", body });
+      const res = await fetch("/aikerrim/api/upload", { method: "POST", body });
       const data = (await res.json().catch(() => ({}))) as { images?: { key: string }[]; error?: string };
       if (!res.ok || !data.images) throw new Error(data.error ?? `Ошибка загрузки (${res.status})`);
       const result = await addBanners(data.images.map((i) => i.key));
@@ -42,7 +42,7 @@ export function BannerUploader() {
       <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} className={ui.secondary}>
         <PlusIcon width={16} height={16} /> {busy ? "Загружаем…" : "Загрузить баннеры"}
       </button>
-      {error && <p role="alert" className="mt-2 text-sm font-medium text-sale">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm font-normal text-sale">{error}</p>}
     </div>
   );
 }

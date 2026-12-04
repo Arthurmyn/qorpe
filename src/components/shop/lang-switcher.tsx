@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { GlobeIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
 
 const LABEL: Record<Locale, string> = { ru: "RU", kk: "ҚАЗ" };
@@ -20,8 +21,9 @@ export function LangSwitcher({ lang, className = "" }: { lang: Locale; className
       type="button"
       onClick={switchLang}
       aria-label={`${LABEL[target]}`}
-      className={`press h-10 rounded-xl px-2 text-sm font-semibold text-muted hover:bg-tint hover:text-brand ${className}`}
+      className={`press inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-sm font-medium text-ink hover:border-brand hover:text-brand ${className}`}
     >
+      <GlobeIcon width={17} height={17} />
       {LABEL[target]}
     </button>
   );

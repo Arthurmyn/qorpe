@@ -9,14 +9,14 @@ export const ui = {
   textarea:
     "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 hover:border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/15",
   primary:
-    "press inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-medium text-white hover:bg-brand-dark disabled:opacity-60",
+    "press inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-normal text-white hover:bg-brand-dark disabled:opacity-60",
   secondary:
-    "press inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-medium text-ink hover:border-brand hover:text-brand disabled:opacity-50",
+    "press inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-normal text-ink hover:border-brand hover:text-brand disabled:opacity-50",
   ghost:
-    "press inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium text-brand hover:bg-tint disabled:opacity-40",
+    "press inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-normal text-brand hover:bg-tint disabled:opacity-40",
   danger:
-    "press inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium text-sale hover:bg-sale/10",
-  th: "px-4 py-2.5 text-left text-xs font-medium text-muted",
+    "press inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-normal text-sale hover:bg-sale/10",
+  th: "px-4 py-2.5 text-left text-xs font-normal text-muted",
   td: "px-4 py-3 align-middle",
 };
 
@@ -32,7 +32,7 @@ export function PageHeader({
   return (
     <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-navy">{title}</h1>
+        <h1 className="text-2xl font-medium tracking-tight text-navy">{title}</h1>
         {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -58,7 +58,7 @@ export function Panel({
     <section className={`min-w-0 rounded-xl border border-line bg-white ${className}`}>
       {(title || actions) && (
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-          {title && <h2 className="text-base font-medium text-navy">{title}</h2>}
+          {title && <h2 className="text-base font-normal text-navy">{title}</h2>}
           {actions}
         </div>
       )}
@@ -74,7 +74,7 @@ export function Notice({ tone = "error", children }: { tone?: "error" | "ok" | "
     info: "border-brand/20 bg-tint text-navy",
   }[tone];
   return (
-    <p role={tone === "error" ? "alert" : "status"} className={`mb-4 rounded-lg border px-3 py-2.5 text-sm font-medium ${styles}`}>
+    <p role={tone === "error" ? "alert" : "status"} className={`mb-4 rounded-lg border px-3 py-2.5 text-sm font-normal ${styles}`}>
       {children}
     </p>
   );
@@ -91,7 +91,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      <p className="text-base font-medium text-navy">{title}</p>
+      <p className="text-base font-normal text-navy">{title}</p>
       {description && <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -118,7 +118,7 @@ export function OrderStatusPill({ status }: { status: string }) {
   const known = status in ORDER_STATUS_LABEL;
   const key = (known ? status : "NEW") as OrderStatus;
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${ORDER_STATUS_STYLE[key]}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-normal ${ORDER_STATUS_STYLE[key]}`}>
       {known ? ORDER_STATUS_LABEL[key] : status}
     </span>
   );
@@ -127,7 +127,7 @@ export function OrderStatusPill({ status }: { status: string }) {
 export function PublishPill({ published }: { published: boolean }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-normal ${
         published ? "bg-ok/10 text-ok" : "bg-line text-muted"
       }`}
     >

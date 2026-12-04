@@ -15,11 +15,11 @@ export function Benefits({ lang }: { lang: Locale }) {
       {items.map(({ icon: Icon, title, text }) => (
         <li
           key={title}
-          className="flex items-center gap-3 rounded-[14px] bg-[#f6f5f6] px-3.5 py-3 sm:px-5 sm:py-4 lg:h-[50px] lg:flex-auto lg:justify-center lg:gap-[19px] lg:px-[26px] lg:py-0"
+          className="flex items-center gap-3 rounded-[14px] bg-[#f6f5f6] px-3.5 py-3 sm:px-5 sm:py-4 lg:h-[50px] lg:flex-auto lg:justify-start lg:gap-3.5 lg:px-5 lg:py-0"
         >
-          <Icon width={28} height={28} strokeWidth={2} className="shrink-0 text-brand lg:h-[30px] lg:w-[30px]" />
+          <Icon width={28} height={28} strokeWidth={1.6} className="shrink-0 text-brand lg:h-[30px] lg:w-[30px]" />
           <div className="min-w-0 leading-[1.25]">
-            <p className="text-sm font-semibold sm:text-[14px]">{title}</p>
+            <p className="text-sm font-medium sm:text-[14px]">{title}</p>
             <p className="text-[12px] text-ink sm:text-sm">{text}</p>
           </div>
         </li>

@@ -14,12 +14,13 @@ import {
 } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { buildSearchText } from "@/lib/search-text";
+import { SETTING_KEYS, cleanPhone, cleanWhatsapp } from "@/lib/settings";
 import { slugify } from "@/lib/slug";
 import { deleteImage } from "@/lib/storage";
 import { IMAGE_KEY_PATTERN } from "@/lib/storage-keys";
 import { categorySchema, isOrderStatus, productSchema } from "@/lib/validation";
 
-export type FormState = { error?: string; fieldErrors?: Record<string, string> };
+export type FormState = { error?: string; fieldErrors?: Record<string, string>; saved?: boolean };
 
 // ---------- auth ----------
 
@@ -34,12 +35,12 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   }
   await clearLoginFailures();
   await createSession();
-  redirect("/admin");
+  redirect("/aikerrim");
 }
 
 export async function logout(): Promise<void> {
   await destroySession();
-  redirect("/admin/login");
+  redirect("/aikerrim/login");
 }
 
 // ---------- products ----------
@@ -183,7 +184,7 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
   }
 
   updateTag("products");
-  redirect("/admin/products");
+  redirect("/aikerrim/products");
 }
 
 export async function deleteProduct(formData: FormData): Promise<void> {
@@ -195,7 +196,7 @@ export async function deleteProduct(formData: FormData): Promise<void> {
   await db.product.delete({ where: { id } });
   await deleteUnusedImages(product.images.map((i) => i.key));
   updateTag("products");
-  redirect("/admin/products");
+  redirect("/aikerrim/products");
 }
 
 export async function togglePublished(formData: FormData): Promise<void> {
@@ -208,11 +209,11 @@ export async function togglePublished(formData: FormData): Promise<void> {
   });
   if (!product) return;
   if (!product.published && product._count.images === 0) {
-    redirect("/admin/products?error=no-images");
+    redirect("/aikerrim/products?error=no-images");
   }
   await db.product.update({ where: { id }, data: { published: !product.published } });
   updateTag("products");
-  redirect("/admin/products");
+  redirect("/aikerrim/products");
 }
 
 // ---------- categories (errors are reported via fixed codes in the query string) ----------
@@ -229,7 +230,7 @@ function parseCategory(formData: FormData) {
 export async function createCategory(formData: FormData): Promise<void> {
   await requireAdmin();
   const parsed = parseCategory(formData);
-  if (!parsed.success) redirect("/admin/categories?error=invalid");
+  if (!parsed.success) redirect("/aikerrim/categories?error=invalid");
   const base = slugify(parsed.data.nameRu) || "category";
   let slug = base;
   for (let i = 0; i < 20 && (await db.category.findUnique({ where: { slug } })); i++) {
@@ -238,37 +239,37 @@ export async function createCategory(formData: FormData): Promise<void> {
   await db.category.create({ data: { ...parsed.data, slug } });
   updateTag("categories");
   updateTag("products");
-  redirect("/admin/categories");
+  redirect("/aikerrim/categories");
 }
 
 export async function updateCategory(formData: FormData): Promise<void> {
   await requireAdmin();
   const id = Number.parseInt(String(formData.get("id") ?? ""), 10);
   const parsed = parseCategory(formData);
-  if (!Number.isSafeInteger(id) || !parsed.success) redirect("/admin/categories?error=invalid");
+  if (!Number.isSafeInteger(id) || !parsed.success) redirect("/aikerrim/categories?error=invalid");
   try {
     await db.category.update({ where: { id }, data: parsed.data });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") {
-      redirect("/admin/categories?error=missing");
+      redirect("/aikerrim/categories?error=missing");
     }
     throw error;
   }
   updateTag("categories");
   updateTag("products");
-  redirect("/admin/categories");
+  redirect("/aikerrim/categories");
 }
 
 export async function deleteCategory(formData: FormData): Promise<void> {
   await requireAdmin();
   const id = Number.parseInt(String(formData.get("id") ?? ""), 10);
-  if (!Number.isSafeInteger(id)) redirect("/admin/categories?error=invalid");
+  if (!Number.isSafeInteger(id)) redirect("/aikerrim/categories?error=invalid");
   if ((await db.product.count({ where: { categoryId: id } })) > 0) {
-    redirect("/admin/categories?error=in-use");
+    redirect("/aikerrim/categories?error=in-use");
   }
   await db.category.deleteMany({ where: { id } });
   updateTag("categories");
-  redirect("/admin/categories");
+  redirect("/aikerrim/categories");
 }
 
 const DEFAULT_CATEGORIES = [
@@ -292,7 +293,7 @@ export async function createDefaultCategories(): Promise<void> {
     await db.category.create({ data: { ...c, sortOrder: order++ } });
   }
   updateTag("categories");
-  redirect("/admin/categories");
+  redirect("/aikerrim/categories");
 }
 
 // ---------- orders ----------
@@ -301,13 +302,13 @@ export async function updateOrderStatus(formData: FormData): Promise<void> {
   await requireAdmin();
   const id = Number.parseInt(String(formData.get("id") ?? ""), 10);
   const status = String(formData.get("status") ?? "");
-  if (!Number.isSafeInteger(id) || !isOrderStatus(status)) redirect("/admin/orders");
+  if (!Number.isSafeInteger(id) || !isOrderStatus(status)) redirect("/aikerrim/orders");
 
   const order = await db.order.findUnique({ where: { id }, include: { items: true } });
-  if (!order) redirect("/admin/orders");
-  if (order.status === status) redirect(`/admin/orders/${id}`);
+  if (!order) redirect("/aikerrim/orders");
+  if (order.status === status) redirect(`/aikerrim/orders/${id}`);
   // Cancelled is final: stock was returned once and must not be returned (or re-taken) again.
-  if (order.status === "CANCELLED") redirect(`/admin/orders/${id}?error=cancelled`);
+  if (order.status === "CANCELLED") redirect(`/aikerrim/orders/${id}?error=cancelled`);
 
   await db.$transaction(async (tx) => {
     await tx.order.update({ where: { id }, data: { status } });
@@ -320,7 +321,7 @@ export async function updateOrderStatus(formData: FormData): Promise<void> {
     }
   });
   if (status === "CANCELLED") updateTag("products");
-  redirect(`/admin/orders/${id}`);
+  redirect(`/aikerrim/orders/${id}`);
 }
 
 // ---------- banners ----------
@@ -344,7 +345,7 @@ export async function toggleBanner(formData: FormData): Promise<void> {
   if (!banner) return;
   await db.banner.update({ where: { id }, data: { active: !banner.active } });
   updateTag("banners");
-  redirect("/admin/settings");
+  redirect("/aikerrim/settings");
 }
 
 export async function moveBanner(formData: FormData): Promise<void> {
@@ -354,12 +355,12 @@ export async function moveBanner(formData: FormData): Promise<void> {
   const all = await db.banner.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
   const from = all.findIndex((b) => b.id === id);
   const to = from + dir;
-  if (from < 0 || to < 0 || to >= all.length) redirect("/admin/settings");
+  if (from < 0 || to < 0 || to >= all.length) redirect("/aikerrim/settings");
   const reordered = [...all];
   [reordered[from], reordered[to]] = [reordered[to], reordered[from]];
   await db.$transaction(reordered.map((b, position) => db.banner.update({ where: { id: b.id }, data: { position } })));
   updateTag("banners");
-  redirect("/admin/settings");
+  redirect("/aikerrim/settings");
 }
 
 export async function deleteBanner(formData: FormData): Promise<void> {
@@ -371,7 +372,7 @@ export async function deleteBanner(formData: FormData): Promise<void> {
   await db.banner.delete({ where: { id } });
   await deleteImage(banner.imageKey);
   updateTag("banners");
-  redirect("/admin/settings");
+  redirect("/aikerrim/settings");
 }
 
 // ---------- maintenance ----------
@@ -401,5 +402,24 @@ export async function reindexSearch(): Promise<void> {
     });
   }
   updateTag("products");
-  redirect(`/admin/settings?reindexed=${products.length}`);
+  redirect(`/aikerrim/settings?reindexed=${products.length}`);
+}
+
+// ---------- contacts ----------
+
+export async function saveContacts(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireAdmin();
+  const whatsapp = cleanWhatsapp(String(formData.get("whatsapp") ?? ""));
+  const phone = cleanPhone(String(formData.get("phone") ?? ""));
+  const fieldErrors: Record<string, string> = {};
+  if (whatsapp && !/^\d{10,15}$/.test(whatsapp)) fieldErrors.whatsapp = "Номер в международном формате, 10–15 цифр, например 77001234567";
+  if (phone && !/^\+?\d{7,15}$/.test(phone)) fieldErrors.phone = "Телефон: 7–15 цифр, например +77001234567";
+  if (Object.keys(fieldErrors).length > 0) return { error: "Проверьте номера", fieldErrors };
+
+  await db.$transaction([
+    db.siteSetting.upsert({ where: { key: SETTING_KEYS.whatsapp }, create: { key: SETTING_KEYS.whatsapp, value: whatsapp }, update: { value: whatsapp } }),
+    db.siteSetting.upsert({ where: { key: SETTING_KEYS.phone }, create: { key: SETTING_KEYS.phone, value: phone }, update: { value: phone } }),
+  ]);
+  updateTag("settings");
+  return { saved: true };
 }

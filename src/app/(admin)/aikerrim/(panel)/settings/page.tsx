@@ -3,19 +3,21 @@ import { BannerUploader } from "@/components/admin/banner-uploader";
 import { ConfirmButton } from "@/components/admin/confirm-button";
 import { EmptyState, Notice, PageHeader, Panel, first, ui } from "@/components/admin/ui";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
+import { ContactsForm } from "@/components/admin/contacts-form";
 import { requireAdmin } from "@/lib/auth";
+import { getContacts } from "@/lib/settings";
 import { db } from "@/lib/db";
 import { imageUrl } from "@/lib/storage";
 import { deleteBanner, moveBanner, reindexSearch, toggleBanner } from "../../actions";
 
 export const metadata = { title: "Настройки" };
 
-export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {
+export default async function SettingsPage({ searchParams }: PageProps<"/aikerrim/settings">) {
   await requireAdmin();
   const sp = await searchParams;
   const reindexed = first(sp.reindexed);
   const banners = await db.banner.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
-  const whatsapp = Boolean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, ""));
+  const contacts = await getContacts();
   const s3 = process.env.STORAGE_DRIVER === "s3";
 
   return (
@@ -39,7 +41,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
                 <div className="relative aspect-[5/2] bg-tint">
                   <Image src={imageUrl(b.imageKey)} alt={`Баннер ${i + 1}`} fill sizes="(min-width:640px) 400px, 100vw" unoptimized className={`object-cover ${b.active ? "" : "opacity-40"}`} />
                   {!b.active && (
-                    <span className="absolute left-2 top-2 rounded-md bg-navy px-2 py-0.5 text-xs font-medium text-white">Скрыт</span>
+                    <span className="absolute left-2 top-2 rounded-md bg-navy px-2 py-0.5 text-xs font-normal text-white">Скрыт</span>
                   )}
                 </div>
                 <div className="flex items-center gap-1 p-2">
@@ -78,15 +80,16 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
         </form>
       </Panel>
 
+      <Panel title="Контакты магазина">
+        <p className="mb-4 text-sm text-muted">Используются на сайте в кнопках «Написать в WhatsApp» и «Позвонить», в подвале и после оформления заказа.</p>
+        <ContactsForm whatsapp={contacts.whatsapp ?? ""} phone={contacts.phone ?? ""} />
+      </Panel>
+
       <Panel title="Окружение">
         <dl className="divide-y divide-line text-sm">
           <div className="flex items-center justify-between py-2.5">
-            <dt className="text-navy">WhatsApp для заказов</dt>
-            <dd className={whatsapp ? "font-medium text-ok" : "font-medium text-sale"}>{whatsapp ? "Настроен" : "Не задан: NEXT_PUBLIC_WHATSAPP_NUMBER"}</dd>
-          </div>
-          <div className="flex items-center justify-between py-2.5">
             <dt className="text-navy">Хранилище фото</dt>
-            <dd className="font-medium text-navy">{s3 ? "S3" : "Локально (UPLOADS_DIR)"}</dd>
+            <dd className="font-normal text-navy">{s3 ? "S3" : "Локально (UPLOADS_DIR)"}</dd>
           </div>
         </dl>
       </Panel>

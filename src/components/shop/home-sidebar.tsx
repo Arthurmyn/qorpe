@@ -14,15 +14,15 @@ export async function HomeSidebar({ lang }: { lang: Locale }) {
     <aside aria-label={d.categoriesTitle} className="hidden rounded-[14px] border border-line bg-white px-[18px] pb-6 pt-2.5 lg:block">
       {categories.length > 0 && (
         <>
-          <h2 className="text-xl font-semibold leading-[26px]">{d.categoriesTitle}</h2>
+          <h2 className="text-lg font-normal leading-[26px]">{d.categoriesTitle}</h2>
           <ul className="mt-1.5">
             {categories.map((c) => (
               <li key={c.id}>
                 <Link
                   href={`/${lang}/catalog?category=${c.slug}`}
-                  className="group flex h-[28.4px] items-center gap-5 text-base hover:text-brand"
+                  className="group flex h-[28.4px] items-center gap-4 text-[15px] font-light hover:text-brand"
                 >
-                  <CategoryIcon name={c.icon} width={22} height={22} strokeWidth={2} className="shrink-0" />
+                  <CategoryIcon name={c.icon} width={22} height={22} strokeWidth={1.4} className="shrink-0 text-muted group-hover:text-brand" />
                   <span className="truncate">{c.name}</span>
                 </Link>
               </li>
@@ -31,7 +31,7 @@ export async function HomeSidebar({ lang }: { lang: Locale }) {
           <hr className="mb-2.5 mt-3.5 border-line" />
         </>
       )}
-      <h2 className="mb-2 text-xl font-semibold leading-7">{d.filters}</h2>
+      <h2 className="mb-2 text-lg font-normal leading-7">{d.filters}</h2>
       <HomeFilters lang={lang} price={facets.price} sizes={facets.sizes} />
     </aside>
   );

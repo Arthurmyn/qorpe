@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useRef, useState, type ReactNode } from "react";
-import { saveProduct, type FormState } from "@/app/(admin)/admin/actions";
+import { saveProduct, type FormState } from "@/app/(admin)/aikerrim/actions";
 import { ui } from "@/components/admin/ui";
 import { ArrowLeftIcon, ArrowRightIcon, PlusIcon, TrashIcon } from "@/components/icons";
 import { discountPercent, formatPrice } from "@/lib/format";
@@ -62,7 +62,7 @@ function Section({ id, title, hint, children }: { id: string; title: string; hin
   return (
     <section aria-labelledby={id} className="rounded-xl border border-line bg-white">
       <div className="border-b border-line px-5 py-3.5">
-        <h2 id={id} className="text-base font-medium text-navy">{title}</h2>
+        <h2 id={id} className="text-base font-normal text-navy">{title}</h2>
         {hint && <p className="mt-0.5 text-sm text-muted">{hint}</p>}
       </div>
       <div className="space-y-4 p-5">{children}</div>
@@ -73,10 +73,10 @@ function Section({ id, title, hint, children }: { id: string; title: string; hin
 function Field({ label, error, hint, children }: { label: string; error?: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-navy">{label}</span>
+      <span className="mb-1.5 block text-sm font-normal text-navy">{label}</span>
       {children}
       {hint && !error && <span className="mt-1 block text-xs text-muted">{hint}</span>}
-      {error && <span role="alert" className="mt-1 block text-xs font-medium text-sale">{error}</span>}
+      {error && <span role="alert" className="mt-1 block text-xs font-normal text-sale">{error}</span>}
     </label>
   );
 }
@@ -125,7 +125,7 @@ export function ProductForm({
     try {
       const body = new FormData();
       list.slice(0, room).forEach((f) => body.append("files", f));
-      const res = await fetch("/admin/api/upload", { method: "POST", body });
+      const res = await fetch("/aikerrim/api/upload", { method: "POST", body });
       const data = (await res.json().catch(() => ({}))) as { images?: Img[]; error?: string };
       if (!res.ok || !data.images) throw new Error(data.error ?? `Ошибка загрузки (${res.status})`);
       setImages((prev) => [...prev, ...data.images!]);
@@ -157,7 +157,7 @@ export function ProductForm({
       <input type="hidden" name="published" value={v.published ? "1" : "0"} />
 
       {state.error && (
-        <p role="alert" className="rounded-lg border border-sale/25 bg-sale/5 px-3 py-2.5 text-sm font-medium text-sale">
+        <p role="alert" className="rounded-lg border border-sale/25 bg-sale/5 px-3 py-2.5 text-sm font-normal text-sale">
           {state.error}
         </p>
       )}
@@ -210,7 +210,7 @@ export function ProductForm({
                   <span className="text-muted"> · покупатель экономит {formatPrice(oldPrice - price)}</span>
                 </>
               ) : badDiscount ? (
-                <span className="font-medium text-sale">Старая цена должна быть больше текущей</span>
+                <span className="font-normal text-sale">Старая цена должна быть больше текущей</span>
               ) : (
                 <span className="text-muted">Скидка не задана</span>
               )}
@@ -225,7 +225,7 @@ export function ProductForm({
                     <div className="relative aspect-[3/4] overflow-hidden rounded-lg border border-line bg-tint">
                       <Image src={img.url} alt={`Фото ${i + 1}`} fill sizes="160px" unoptimized className="object-cover" />
                       {i === 0 && (
-                        <span className="absolute left-1.5 top-1.5 rounded-md bg-navy px-1.5 py-0.5 text-[11px] font-medium text-white">Обложка</span>
+                        <span className="absolute left-1.5 top-1.5 rounded-md bg-navy px-1.5 py-0.5 text-[11px] font-normal text-white">Обложка</span>
                       )}
                     </div>
                     <div className="flex items-center justify-between gap-1">
@@ -263,11 +263,11 @@ export function ProductForm({
               }`}
             >
               <PlusIcon width={22} height={22} className="text-brand" />
-              <span className="font-medium text-navy">{uploading ? "Загружаем…" : "Выбрать или перетащить фото"}</span>
+              <span className="font-normal text-navy">{uploading ? "Загружаем…" : "Выбрать или перетащить фото"}</span>
               <span className="text-xs text-muted">JPG, PNG, WebP. Конвертируются в WebP автоматически.</span>
             </button>
             {(uploadError || errors.images) && (
-              <p role="alert" className="text-sm font-medium text-sale">{uploadError ?? errors.images}</p>
+              <p role="alert" className="text-sm font-normal text-sale">{uploadError ?? errors.images}</p>
             )}
           </Section>
 
@@ -297,7 +297,7 @@ export function ProductForm({
             </Field>
 
             <div className="space-y-2 border-t border-line pt-4">
-              <p className="text-sm font-medium text-navy">Дополнительные характеристики</p>
+              <p className="text-sm font-normal text-navy">Дополнительные характеристики</p>
               {attributes.map((a, i) => (
                 <div key={i} className="grid grid-cols-2 gap-2 md:grid-cols-[1fr_1fr_1fr_1fr_auto]">
                   <input aria-label="Название (рус)" placeholder="Название (рус)" value={a.nameRu} onChange={(e) => updateAttr(i, { nameRu: e.target.value })} maxLength={80} className={ui.input} />
@@ -341,7 +341,7 @@ export function ProductForm({
                     role="radio"
                     aria-checked={v.published === value}
                     onClick={() => set("published", value)}
-                    className={`press h-9 rounded-md text-sm font-medium transition-colors ${
+                    className={`press h-9 rounded-md text-sm font-normal transition-colors ${
                       v.published === value ? "bg-white text-navy shadow-[0_0_0_1px_var(--color-line)]" : "text-muted hover:text-navy"
                     }`}
                   >
@@ -355,13 +355,13 @@ export function ProductForm({
                 ? "Товар виден покупателям сразу после сохранения. Нужно хотя бы одно фото."
                 : "Черновик не показывается на сайте. Можно вернуться и опубликовать позже."}
             </p>
-            {errors.images && <p role="alert" className="text-sm font-medium text-sale">{errors.images}</p>}
+            {errors.images && <p role="alert" className="text-sm font-normal text-sale">{errors.images}</p>}
           </Section>
         </aside>
       </div>
 
       <div className="sticky bottom-0 z-10 -mx-3 flex items-center justify-end gap-2 border-t border-line bg-white/95 px-3 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        <Link href="/admin/products" className={ui.secondary}>Отмена</Link>
+        <Link href="/aikerrim/products" className={ui.secondary}>Отмена</Link>
         <button type="submit" disabled={pending || uploading} className={ui.primary}>
           {pending ? "Сохраняем…" : initial.id ? "Сохранить изменения" : "Создать товар"}
         </button>

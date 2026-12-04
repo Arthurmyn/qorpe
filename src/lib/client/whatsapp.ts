@@ -2,19 +2,8 @@ import { formatPrice } from "@/lib/format";
 import type { CartItem } from "./cart";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-/** Digits only, international format without "+", e.g. 77001234567. */
-export function whatsappNumber(): string | null {
-  const raw = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-  return raw ? raw : null;
-}
-
-export function phoneNumber(): string | null {
-  const raw = process.env.NEXT_PUBLIC_PHONE_NUMBER?.replace(/[^\d+]/g, "");
-  return raw ? raw : null;
-}
-
-export function whatsappLink(text: string): string | null {
-  const number = whatsappNumber();
+/** wa.me link for a digits-only international number (see getContacts in lib/settings). */
+export function whatsappLink(number: string | null, text: string): string | null {
   if (!number) return null;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }

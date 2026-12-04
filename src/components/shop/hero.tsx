@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRightIcon, ChevronIcon, ChevronLeftIcon } from "@/components/icons";
+import { ChevronIcon, ChevronLeftIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, t } from "@/i18n/dictionaries";
 
@@ -55,18 +54,9 @@ export function Hero({ lang, banners }: { lang: Locale; banners: string[] }) {
       {/* Legibility scrim for the copy: dark at the text side, clear toward the photo. */}
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(80_8_25/0.78)_0%,rgb(80_8_25/0.45)_42%,transparent_72%)] max-sm:bg-[linear-gradient(180deg,rgb(58_5_17/0.55),rgb(58_5_17/0.8))]" />
 
-      <div className="relative flex min-h-[240px] flex-col justify-center gap-4 px-6 py-8 sm:px-12 lg:h-[250px] lg:min-h-0 lg:gap-[18px] lg:px-14 lg:py-0">
-        <h1 className="max-w-[16ch] text-[27px] font-semibold leading-[1.1] tracking-[-0.01em] sm:max-w-[20ch] sm:text-[34px] lg:max-w-[10em] lg:text-[36px]">{d.heroTitle}</h1>
-        <p className="max-w-[44ch] whitespace-pre-line text-base leading-[1.3] text-white sm:text-lg">{d.heroSubtitle}</p>
-        <div className="mt-1">
-          <Link
-            href={`/${lang}/catalog`}
-            className="press inline-flex h-11 items-center gap-3 rounded-[10px] bg-white px-6 text-[15px] font-medium text-ink hover:bg-tint"
-          >
-            {d.heroCta}
-            <ArrowRightIcon width={20} height={20} strokeWidth={2.2} />
-          </Link>
-        </div>
+      <div className="relative flex min-h-[240px] flex-col justify-center gap-4 px-6 py-8 sm:px-12 lg:h-[250px] lg:min-h-0 lg:gap-3 lg:px-14 lg:py-0">
+        <h1 className="max-w-[22ch] text-[23px] font-medium leading-[1.15] tracking-[-0.02em] sm:max-w-[26ch] sm:text-[28px] lg:max-w-[17em] lg:text-[28px]">{d.heroTitle}</h1>
+        <p className="max-w-[44ch] whitespace-pre-line text-sm leading-[1.35] text-white sm:text-base">{d.heroSubtitle}</p>
       </div>
 
       {count > 1 && (

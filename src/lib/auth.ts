@@ -46,13 +46,13 @@ export async function createSession(): Promise<void> {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path: "/admin",
+    path: "/aikerrim",
     maxAge: SESSION_TTL_SECONDS,
   });
 }
 
 export async function destroySession(): Promise<void> {
-  (await cookies()).delete({ name: COOKIE_NAME, path: "/admin" });
+  (await cookies()).delete({ name: COOKIE_NAME, path: "/aikerrim" });
 }
 
 export async function isAdmin(): Promise<boolean> {
@@ -68,7 +68,7 @@ export async function isAdmin(): Promise<boolean> {
 
 /** For pages and server actions: redirects to the login page when not signed in. */
 export async function requireAdmin(): Promise<void> {
-  if (!(await isAdmin())) redirect("/admin/login");
+  if (!(await isAdmin())) redirect("/aikerrim/login");
 }
 
 // --- Login throttling (in-memory, per process: enough to stop online guessing on a single node) ---
@@ -95,6 +95,10 @@ export async function isLoginBlocked(): Promise<boolean> {
 export async function recordLoginFailure(): Promise<void> {
   const key = await clientKey();
   const now = Date.now();
+  if (failures.size > 5000) {
+    for (const [k, v] of failures) if (v.resetAt < now) failures.delete(k);
+    if (failures.size > 5000) failures.clear();
+  }
   const entry = failures.get(key);
   if (!entry || entry.resetAt < now) {
     failures.set(key, { count: 1, resetAt: now + WINDOW_MS });

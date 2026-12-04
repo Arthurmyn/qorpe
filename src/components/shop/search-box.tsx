@@ -77,11 +77,11 @@ export function SearchBox({ lang, recommended }: { lang: Locale; recommended: Pr
           {history.length > 0 && (
             <section>
               <div className="mb-3 flex items-baseline gap-3">
-                <h2 className="text-lg font-semibold tracking-tight">{d.history}</h2>
+                <h2 className="text-lg font-medium tracking-tight">{d.history}</h2>
                 <button
                   type="button"
                   onClick={clearSearchHistory}
-                  className="text-sm font-medium text-brand hover:underline"
+                  className="text-sm font-normal text-brand hover:underline"
                 >
                   {d.clear}
                 </button>
@@ -107,7 +107,7 @@ export function SearchBox({ lang, recommended }: { lang: Locale; recommended: Pr
 
           {recommended.length > 0 && (
             <section className={history.length === 0 ? "md:col-span-2" : undefined}>
-              <h2 className="mb-3 text-lg font-semibold tracking-tight">{d.recommended}</h2>
+              <h2 className="mb-3 text-lg font-medium tracking-tight">{d.recommended}</h2>
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-2">
                 {recommended.map((p) => (
                   <li key={p.id}>
@@ -117,7 +117,7 @@ export function SearchBox({ lang, recommended }: { lang: Locale; recommended: Pr
                           <Image src={p.image} alt="" fill sizes="160px" unoptimized className="object-cover" />
                         )}
                       </div>
-                      <p className="mt-1.5 text-base font-semibold">{formatPrice(p.price)}</p>
+                      <p className="mt-1.5 text-base font-medium">{formatPrice(p.price)}</p>
                       <p className="line-clamp-2 text-sm text-ink">{p.title}</p>
                     </Link>
                   </li>

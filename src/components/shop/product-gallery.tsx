@@ -8,7 +8,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[3/4] items-center justify-center rounded-2xl bg-page text-7xl font-bold text-line">
+      <div className="flex aspect-[3/4] items-center justify-center rounded-2xl bg-page text-7xl font-semibold text-line">
         Q
       </div>
     );

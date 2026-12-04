@@ -62,7 +62,7 @@ export function HomeFilters({ lang, price, sizes }: Props) {
   }
 
   const pct = (v: number) => (price && price.max > price.min ? ((v - price.min) / (price.max - price.min)) * 100 : 0);
-  const labelCls = "text-[15px] font-semibold leading-[22px]";
+  const labelCls = "text-[15px] font-normal leading-[22px]";
 
   return (
     <div className={`transition-opacity duration-150 ${pending ? "opacity-60" : ""}`} aria-busy={pending}>
@@ -77,9 +77,9 @@ export function HomeFilters({ lang, price, sizes }: Props) {
               return (
                 <label
                   key={which}
-                  className="flex h-[35px] min-w-0 items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 transition-shadow focus-within:border-brand focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
+                  className="flex h-[35px] min-w-0 items-center gap-1 rounded-lg border border-line bg-white px-2 transition-shadow focus-within:border-brand focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
                 >
-                  <span className="text-sm text-muted">{which === "min" ? d.priceFrom : d.priceTo}</span>
+                  <span className="shrink-0 text-xs text-muted">{which === "min" ? d.priceFrom : d.priceTo}</span>
                   <input
                     inputMode="numeric"
                     autoComplete="off"
@@ -89,7 +89,7 @@ export function HomeFilters({ lang, price, sizes }: Props) {
                     onFocus={(e) => e.currentTarget.select()}
                     onBlur={(e) => commitText(which, e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && commitText(which, e.currentTarget.value)}
-                    className="tabular w-full min-w-0 flex-1 bg-transparent text-base outline-none"
+                    className="tabular w-full min-w-0 flex-1 bg-transparent text-sm outline-none"
                   />
                 </label>
               );

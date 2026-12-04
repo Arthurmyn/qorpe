@@ -21,6 +21,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip locale-prefixed paths, admin, API, uploads, Next internals and anything with a file extension.
-  matcher: ["/((?!ru(?:/|$)|kk(?:/|$)|admin|api|uploads|_next|.*\\..*).*)"],
+  // Skip locale-prefixed paths, the admin panel, API, uploads, Next internals and anything with a file extension.
+  matcher: ["/((?!ru(?:/|$)|kk(?:/|$)|aikerrim|api|uploads|_next|.*\\..*).*)"],
 };

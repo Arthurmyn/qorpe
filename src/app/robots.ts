@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Admin and private/transactional pages; per-page noindex covers the rest.
-        disallow: ["/admin", "/api/", "/ru/cart", "/kk/cart", "/ru/checkout", "/kk/checkout", "/ru/order/", "/kk/order/", "/ru/favorites", "/kk/favorites"],
+        // Private/transactional pages. The admin path is deliberately not listed here (it would reveal it); its pages are noindex.
+        disallow: ["/api/", "/ru/cart", "/kk/cart", "/ru/checkout", "/kk/checkout", "/ru/order/", "/kk/order/", "/ru/favorites", "/kk/favorites"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

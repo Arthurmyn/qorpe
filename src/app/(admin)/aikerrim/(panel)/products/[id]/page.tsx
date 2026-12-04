@@ -17,7 +17,7 @@ function parseArray<T>(raw: string): T[] {
   }
 }
 
-export default async function EditProductPage({ params }: PageProps<"/admin/products/[id]">) {
+export default async function EditProductPage({ params }: PageProps<"/aikerrim/products/[id]">) {
   await requireAdmin();
   const { id: idRaw } = await params;
   const id = Number.parseInt(idRaw, 10);

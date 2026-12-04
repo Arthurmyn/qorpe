@@ -71,7 +71,7 @@ export async function CatalogView({ lang, searchParams }: { lang: Locale; search
                 <Link
                   href={c.href}
                   scroll={false}
-                  className="press flex h-8 items-center gap-1.5 rounded-full bg-tint pl-3 pr-2 text-[12px] font-medium text-brand hover:bg-brand hover:text-white"
+                  className="press flex h-8 items-center gap-1.5 rounded-full bg-tint pl-3 pr-2 text-[12px] font-normal text-brand hover:bg-brand hover:text-white"
                 >
                   {c.label}
                   <CloseIcon width={14} height={14} aria-label={d.remove} />
@@ -83,10 +83,10 @@ export async function CatalogView({ lang, searchParams }: { lang: Locale; search
 
         {products.length === 0 ? (
           <div className="rounded-2xl border border-line bg-white p-10 text-center">
-            <p className="text-lg font-semibold">{d.nothingFoundFilters}</p>
+            <p className="text-lg font-medium">{d.nothingFoundFilters}</p>
             <p className="mt-1 text-muted">{filters.q || chips.length ? d.nothingFoundHint : d.noProducts}</p>
             {chips.length > 0 && (
-              <Link href={`/${lang}/catalog`} className="press mt-5 inline-flex h-11 items-center rounded-xl bg-brand px-6 font-medium text-white hover:bg-brand-dark">
+              <Link href={`/${lang}/catalog`} className="press mt-5 inline-flex h-11 items-center rounded-xl bg-brand px-6 font-normal text-white hover:bg-brand-dark">
                 {d.reset}
               </Link>
             )}
@@ -102,19 +102,19 @@ export async function CatalogView({ lang, searchParams }: { lang: Locale; search
         {pages > 1 && (
           <nav aria-label="Pagination" className="mt-7 flex items-center justify-center gap-3">
             {filters.page > 1 ? (
-              <Link href={href({ page: filters.page - 1 })} className="press flex h-11 items-center rounded-xl border border-line bg-white px-5 font-medium hover:border-brand hover:text-brand">
+              <Link href={href({ page: filters.page - 1 })} className="press flex h-11 items-center rounded-xl border border-line bg-white px-5 font-normal hover:border-brand hover:text-brand">
                 {d.prev}
               </Link>
             ) : (
-              <span className="flex h-11 items-center rounded-xl border border-line px-5 font-medium text-line">{d.prev}</span>
+              <span className="flex h-11 items-center rounded-xl border border-line px-5 font-normal text-line">{d.prev}</span>
             )}
             <span className="tabular text-sm text-muted">{t(d.page, { n: filters.page, m: pages })}</span>
             {filters.page < pages ? (
-              <Link href={href({ page: filters.page + 1 })} className="press flex h-11 items-center rounded-xl bg-brand px-5 font-medium text-white hover:bg-brand-dark">
+              <Link href={href({ page: filters.page + 1 })} className="press flex h-11 items-center rounded-xl bg-brand px-5 font-normal text-white hover:bg-brand-dark">
                 {d.next}
               </Link>
             ) : (
-              <span className="flex h-11 items-center rounded-xl border border-line px-5 font-medium text-line">{d.next}</span>
+              <span className="flex h-11 items-center rounded-xl border border-line px-5 font-normal text-line">{d.next}</span>
             )}
           </nav>
         )}

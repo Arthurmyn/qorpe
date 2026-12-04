@@ -23,7 +23,7 @@ export function CategoryTiles({ lang, categories }: { lang: Locale; categories: 
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-tint text-brand transition-colors duration-150 group-hover:bg-brand group-hover:text-white">
                 <CategoryIcon name={c.icon} width={26} height={26} />
               </span>
-              <span className="text-[12px] font-medium leading-tight sm:text-sm">{c.name}</span>
+              <span className="text-[12px] font-normal leading-tight sm:text-sm">{c.name}</span>
             </Link>
           </li>
         ))}

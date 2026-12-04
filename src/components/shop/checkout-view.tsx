@@ -28,9 +28,9 @@ export function CheckoutView({ lang }: { lang: Locale }) {
   if (items.length === 0) {
     return (
       <div className="rounded-2xl border border-line bg-white px-6 py-14 text-center">
-        <p className="text-xl font-semibold tracking-tight">{d.emptyCart}</p>
+        <p className="text-xl font-medium tracking-tight">{d.emptyCart}</p>
         <p className="mt-1 text-muted">{d.errEmpty}</p>
-        <Link href={`/${lang}/catalog`} className="press mt-6 inline-flex h-12 items-center rounded-xl bg-brand px-7 font-medium text-white hover:bg-brand-dark">
+        <Link href={`/${lang}/catalog`} className="press mt-6 inline-flex h-12 items-center rounded-xl bg-brand px-7 font-normal text-white hover:bg-brand-dark">
           {d.toCatalog}
         </Link>
       </div>
@@ -62,14 +62,14 @@ export function CheckoutView({ lang }: { lang: Locale }) {
             </label>
           </div>
 
-          <h2 className="text-lg font-semibold tracking-tight">{d.yourData}</h2>
+          <h2 className="text-lg font-medium tracking-tight">{d.yourData}</h2>
           <p className="-mt-2 text-sm text-muted">{d.noAccountHint}</p>
 
           {message && (
-            <div role="alert" className="animate-fade-in rounded-xl border border-[#f2b8be] bg-[#fdf1f2] px-4 py-3 text-sm font-medium text-sale">
+            <div role="alert" className="animate-fade-in rounded-xl border border-[#f2b8be] bg-[#fdf1f2] px-4 py-3 text-sm font-normal text-sale">
               {message}{" "}
               {state.error === "unavailable" && (
-                <Link href={`/${lang}/cart`} className="font-semibold underline">
+                <Link href={`/${lang}/cart`} className="font-medium underline">
                   {d.goToCart}
                 </Link>
               )}
@@ -78,37 +78,37 @@ export function CheckoutView({ lang }: { lang: Locale }) {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium">{d.name}</span>
+              <span className="mb-1.5 block text-sm font-normal">{d.name}</span>
               <input name="name" required autoComplete="name" value={values.name} onChange={set("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? "err-name" : undefined} maxLength={80} className={`${field} ${errors.name ? "border-sale" : "border-line"}`} />
-              {errors.name && <span id="err-name" role="alert" className="mt-1 block text-sm font-medium text-sale">{d.errRequired}</span>}
+              {errors.name && <span id="err-name" role="alert" className="mt-1 block text-sm font-normal text-sale">{d.errRequired}</span>}
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium">{d.phone}</span>
+              <span className="mb-1.5 block text-sm font-normal">{d.phone}</span>
               <input name="phone" type="tel" inputMode="tel" required autoComplete="tel" placeholder="+7 700 123 45 67" value={values.phone} onChange={set("phone")} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "err-phone" : undefined} maxLength={30} className={`${field} ${errors.phone ? "border-sale" : "border-line"}`} />
-              {errors.phone && <span id="err-phone" role="alert" className="mt-1 block text-sm font-medium text-sale">{d.errPhone}</span>}
+              {errors.phone && <span id="err-phone" role="alert" className="mt-1 block text-sm font-normal text-sale">{d.errPhone}</span>}
             </label>
           </div>
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium">{d.city} <span className="font-normal text-muted">({d.optional})</span></span>
+            <span className="mb-1.5 block text-sm font-normal">{d.city} <span className="font-normal text-muted">({d.optional})</span></span>
             <input name="city" autoComplete="address-level2" value={values.city} onChange={set("city")} maxLength={80} className={`${field} border-line`} />
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium">{d.address}</span>
+            <span className="mb-1.5 block text-sm font-normal">{d.address}</span>
             <textarea name="address" required rows={2} autoComplete="street-address" value={values.address} onChange={set("address")} aria-invalid={!!errors.address} aria-describedby={errors.address ? "err-address" : undefined} maxLength={300} className={`${field} h-auto min-h-[88px] py-3 ${errors.address ? "border-sale" : "border-line"}`} />
-            {errors.address && <span id="err-address" role="alert" className="mt-1 block text-sm font-medium text-sale">{d.errRequired}</span>}
+            {errors.address && <span id="err-address" role="alert" className="mt-1 block text-sm font-normal text-sale">{d.errRequired}</span>}
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium">{d.comment} <span className="font-normal text-muted">({d.optional})</span></span>
+            <span className="mb-1.5 block text-sm font-normal">{d.comment} <span className="font-normal text-muted">({d.optional})</span></span>
             <textarea name="comment" rows={2} value={values.comment} onChange={set("comment")} maxLength={500} className={`${field} h-auto min-h-[76px] py-3 border-line`} />
           </label>
 
-          <button type="submit" disabled={pending} className="press h-12 w-full rounded-xl bg-brand font-medium text-white hover:bg-brand-dark disabled:opacity-60">
+          <button type="submit" disabled={pending} className="press h-12 w-full rounded-xl bg-brand font-normal text-white hover:bg-brand-dark disabled:opacity-60">
             {pending ? d.placing : d.placeOrder}
           </button>
         </form>
 
         <aside className="space-y-3 rounded-2xl border border-line bg-white p-5 lg:sticky lg:top-[84px]">
-          <h2 className="text-lg font-semibold tracking-tight">{d.orderSummary}</h2>
+          <h2 className="text-lg font-medium tracking-tight">{d.orderSummary}</h2>
           <ul className="divide-y divide-line">
             {items.map((item) => {
               const bad = state.unavailableIds?.includes(item.id);
@@ -118,18 +118,18 @@ export function CheckoutView({ lang }: { lang: Locale }) {
                     {item.image && <Image src={item.image} alt="" fill sizes="48px" unoptimized className="object-cover" />}
                   </div>
                   <div className="min-w-0 flex-1 text-sm">
-                    <p className="line-clamp-2 font-medium leading-snug">{item.title}</p>
+                    <p className="line-clamp-2 font-normal leading-snug">{item.title}</p>
                     {item.size && <p className="text-muted">{item.size}</p>}
-                    <p className={`tabular ${bad ? "font-medium text-sale" : "text-muted"}`}>
+                    <p className={`tabular ${bad ? "font-normal text-sale" : "text-muted"}`}>
                       {bad ? d.outOfStock : `${item.qty} × ${formatPrice(item.price)}`}
                     </p>
                   </div>
-                  <p className="tabular shrink-0 text-sm font-semibold">{formatPrice(item.price * item.qty)}</p>
+                  <p className="tabular shrink-0 text-sm font-medium">{formatPrice(item.price * item.qty)}</p>
                 </li>
               );
             })}
           </ul>
-          <div className="flex items-baseline justify-between border-t border-line pt-3 text-xl font-semibold tracking-tight">
+          <div className="flex items-baseline justify-between border-t border-line pt-3 text-xl font-medium tracking-tight">
             <span>{d.total}</span>
             <span className="tabular">{formatPrice(cartTotal(items))}</span>
           </div>

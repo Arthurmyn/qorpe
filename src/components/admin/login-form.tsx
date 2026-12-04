@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { login, type FormState } from "@/app/(admin)/admin/actions";
+import { login, type FormState } from "@/app/(admin)/aikerrim/actions";
 import { ui } from "@/components/admin/ui";
 
 export function LoginForm() {
@@ -9,7 +9,7 @@ export function LoginForm() {
   return (
     <form action={action} className="space-y-4">
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-navy">Пароль</span>
+        <span className="mb-1.5 block text-sm font-normal text-navy">Пароль</span>
         <input
           type="password"
           name="password"
@@ -21,7 +21,7 @@ export function LoginForm() {
         />
       </label>
       {state.error && (
-        <p role="alert" className="text-sm font-medium text-sale">
+        <p role="alert" className="text-sm font-normal text-sale">
           {state.error}
         </p>
       )}
