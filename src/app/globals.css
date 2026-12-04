@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  /* Qorpe palette */
+  --color-brand: #0755c9;
+  --color-brand-dark: #0644a3;
+  --color-tint: #eaf2ff;
+  --color-navy: #0b2348;
+  --color-navy-soft: #153262;
+  --color-page: #f5f8fc;
+  --color-ink: #172b4d;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  /* Price reduction only; never used for chrome. */
+  --color-sale: #c62f3e;
+  --color-ok: #137a43;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-page-in: page-in 220ms var(--ease-out) both;
+  --animate-pop: pop 320ms var(--ease-out) both;
+  --animate-menu-in: menu-in 160ms var(--ease-out) both;
+  --animate-fade-in: fade-in 180ms var(--ease-out) both;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); }
+    60% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: scale(0.97) translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--color-brand);
+  scrollbar-color: #c3cddb transparent;
+  scrollbar-width: thin;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  caret-color: var(--color-brand);
+  font-variant-numeric: lining-nums;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-tint);
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Tabular figures wherever numbers line up in columns. */
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Display type: tighter tracking as size grows (Apple optical sizing). */
+.display-xl {
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.display-lg {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* Direct, immediate press feedback on every tappable control. */
+.press {
+  transition: transform 120ms var(--ease-out), background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Sheets (mobile drawers) stay mounted so they can animate both ways. */
+.sheet {
+  transition: transform 280ms var(--ease-drawer), visibility 0s linear 280ms;
+  visibility: hidden;
+}
+.sheet[data-open="true"] {
+  visibility: visible;
+  transition: transform 280ms var(--ease-drawer), visibility 0s;
+}
+.scrim {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+.scrim[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Translucent sticky chrome falls back to solid when the user asks for it. */
+.glass {
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: saturate(180%) blur(14px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #fff;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --color-line: #94a3b8;
+    --color-muted: #475569;
+  }
+}
+
+/* Reduced motion keeps comprehension cues (opacity) and drops movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .page-enter {
+    animation: fade-in 120ms linear both !important;
+  }
+}
+
+.page-enter {
+  animation: var(--animate-page-in);
+}

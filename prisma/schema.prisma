@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  slug      String    @unique
+  nameRu    String
+  nameKk    String
+  sortOrder Int       @default(0)
+  // Key of a built-in category icon (see src/components/category-icon.tsx); empty = default icon.
+  icon      String    @default("")
+  products  Product[]
+}
+
+model Product {
+  id            Int            @id @default(autoincrement())
+  slug          String         @unique
+  titleRu       String
+  titleKk       String
+  descriptionRu String         @default("")
+  descriptionKk String         @default("")
+  // Prices are whole tenge (KZT), no kopecks.
+  price         Int
+  oldPrice      Int?
+  stock         Int            @default(0)
+  // Optional list of sizes, JSON string[] (e.g. ["140x200", "160x220"]).
+  sizes         String         @default("[]")
+  // JSON array of { nameRu, nameKk, valueRu, valueKk }.
+  attributes    String         @default("[]")
+  // Lower-cased ru+kk title/material text; SQLite LIKE is not case-insensitive for Cyrillic.
+  searchText    String         @default("")
+  badge         String?
+  // Specification fields used by storefront filters. Material/colour have a Kazakh variant.
+  material      String         @default("")
+  materialKk    String         @default("")
+  color         String         @default("")
+  colorKk       String         @default("")
+  density       String         @default("")
+  weight        String         @default("")
+  // Denormalised from price/oldPrice on every save so the catalogue can filter and sort by it.
+  discountPercent Int          @default(0)
+  published     Boolean        @default(false)
+  categoryId    Int
+  category      Category       @relation(fields: [categoryId], references: [id])
+  images        ProductImage[]
+  orderItems    OrderItem[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([published, createdAt])
+  @@index([categoryId, published])
+  @@index([published, discountPercent])
+}
+
+model ProductImage {
+  id        Int     @id @default(autoincrement())
+  // Storage key (e.g. "products/abc123.webp"), resolved to a URL by the storage layer.
+  key       String
+  position  Int     @default(0)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, position])
+}
+
+// Guest orders: no accounts. `token` is the unguessable public identifier used in the confirmation URL.
+model Order {
+  id        Int         @id @default(autoincrement())
+  token     String      @unique
+  name      String
+  phone     String
+  city      String      @default("")
+  address   String
+  comment   String      @default("")
+  // NEW | CONFIRMED | SHIPPED | COMPLETED | CANCELLED
+  status    String      @default("NEW")
+  total     Int
+  lang      String      @default("ru")
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([phone])
+}
+
+// Snapshot of what was bought: survives later edits or deletion of the product.
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  title     String
+  size      String?
+  price     Int
+  qty       Int
+  imageKey  String?
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+// Home page hero slides (photos uploaded by the admin).
+model Banner {
+  id        Int      @id @default(autoincrement())
+  imageKey  String
+  position  Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
