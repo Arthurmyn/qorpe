@@ -42,7 +42,7 @@ export function BannerUploader() {
       <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} className={ui.secondary}>
         <PlusIcon width={16} height={16} /> {busy ? "Загружаем…" : "Загрузить баннеры"}
       </button>
-      {error && <p role="alert" className="mt-2 text-sm font-semibold text-sale">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm font-medium text-sale">{error}</p>}
     </div>
   );
 }

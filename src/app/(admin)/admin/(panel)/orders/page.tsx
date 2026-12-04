@@ -70,7 +70,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
               key={value || "all"}
               href={href({ ...(value ? { status: value } : {}), ...(q ? { q } : {}) })}
               aria-current={active ? "page" : undefined}
-              className={`press flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition-colors ${
+              className={`press flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors ${
                 active ? "bg-navy text-white" : "bg-white text-muted ring-1 ring-line hover:text-navy"
               }`}
             >
@@ -110,16 +110,16 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
               <tbody className="divide-y divide-line">
                 {orders.map((o) => (
                   <tr key={o.id} className="transition-colors hover:bg-page/50">
-                    <td className={`${ui.td} tabular font-semibold`}>
+                    <td className={`${ui.td} tabular font-medium`}>
                       <Link href={`/admin/orders/${o.id}`} className="text-brand hover:underline">№{o.id}</Link>
                     </td>
                     <td className={`${ui.td} tabular whitespace-nowrap text-muted`}>{formatDateTime(o.createdAt)}</td>
                     <td className={ui.td}>
-                      <p className="font-semibold text-navy">{o.name}</p>
+                      <p className="font-medium text-navy">{o.name}</p>
                       <p className="tabular text-xs text-muted">+{o.phone}</p>
                     </td>
                     <td className={`${ui.td} tabular`}>{o._count.items}</td>
-                    <td className={`${ui.td} tabular font-semibold text-navy`}>{formatPrice(o.total)}</td>
+                    <td className={`${ui.td} tabular font-medium text-navy`}>{formatPrice(o.total)}</td>
                     <td className={ui.td}><OrderStatusPill status={o.status} /></td>
                   </tr>
                 ))}
@@ -130,9 +130,9 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
                 <li key={o.id}>
                   <Link href={`/admin/orders/${o.id}`} className="flex items-start gap-3 p-3 transition-colors hover:bg-page">
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-navy">№{o.id} · {o.name}</p>
+                      <p className="text-sm font-medium text-navy">№{o.id} · {o.name}</p>
                       <p className="tabular text-xs text-muted">{formatDateTime(o.createdAt)} · +{o.phone}</p>
-                      <p className="tabular mt-1 text-sm font-semibold text-navy">{formatPrice(o.total)}</p>
+                      <p className="tabular mt-1 text-sm font-medium text-navy">{formatPrice(o.total)}</p>
                     </div>
                     <OrderStatusPill status={o.status} />
                   </Link>

@@ -70,12 +70,12 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
     <div className="space-y-5">
       {product.sizes.length > 0 && (
         <fieldset>
-          <legend className="mb-2 text-sm font-semibold">{d.size}</legend>
+          <legend className="mb-2 text-sm font-medium">{d.size}</legend>
           <div className="flex flex-wrap gap-2">
             {product.sizes.map((s) => (
               <label
                 key={s}
-                className={`press cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
+                className={`press cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-medium has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
                   size === s ? "border-brand bg-tint text-brand" : "border-line bg-white hover:border-muted"
                 }`}
               >
@@ -95,7 +95,7 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
             ))}
           </div>
           {needSize && (
-            <p role="alert" className="mt-2 text-sm font-semibold text-sale">
+            <p role="alert" className="mt-2 text-sm font-medium text-sale">
               {d.selectSize}
             </p>
           )}
@@ -103,7 +103,7 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
       )}
 
       <div>
-        <p className="mb-2 text-sm font-semibold">{d.quantity}</p>
+        <p className="mb-2 text-sm font-medium">{d.quantity}</p>
         <div className="inline-flex items-center rounded-xl border border-line bg-white">
           <button
             type="button"
@@ -114,7 +114,7 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
           >
             <MinusIcon width={18} height={18} />
           </button>
-          <span className="tabular w-10 text-center font-semibold" aria-live="polite">
+          <span className="tabular w-10 text-center font-medium" aria-live="polite">
             {qty}
           </span>
           <button
@@ -134,7 +134,7 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
           type="button"
           onClick={onAdd}
           disabled={!inStock}
-          className={`press flex h-12 min-w-[160px] flex-1 items-center justify-center gap-2 rounded-xl px-6 font-semibold text-white disabled:cursor-not-allowed disabled:bg-line disabled:text-muted sm:flex-none ${
+          className={`press flex h-12 min-w-0 flex-[1_1_100%] items-center justify-center gap-2 rounded-xl px-6 font-medium text-white disabled:cursor-not-allowed disabled:bg-line disabled:text-muted ${
             justAdded ? "bg-ok" : "bg-brand hover:bg-brand-dark"
           }`}
         >
@@ -153,7 +153,7 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
           <button
             type="button"
             onClick={onBuyNow}
-            className="press h-12 flex-1 rounded-xl bg-tint px-6 font-semibold text-brand hover:bg-[#dbe8ff] sm:flex-none"
+            className="press h-12 flex-1 rounded-xl bg-tint px-4 font-medium text-brand hover:bg-[#f6dde2]"
           >
             {d.buyNow}
           </button>
@@ -168,14 +168,14 @@ export function BuyBox({ product, lang }: { product: BuyProduct; lang: Locale })
 
       {justAdded && (
         <p className="animate-fade-in text-sm text-muted">
-          <Link href={`/${lang}/cart`} className="font-semibold text-brand hover:underline">
+          <Link href={`/${lang}/cart`} className="font-medium text-brand hover:underline">
             {d.goToCart}
           </Link>
         </p>
       )}
 
       {waConfigured && (
-        <button type="button" onClick={ask} className="press flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink">
+        <button type="button" onClick={ask} className="press flex items-center gap-2 text-sm font-medium text-muted hover:text-ink">
           <WhatsAppIcon width={20} height={20} className="text-[#1ea952]" />
           {d.writeWhatsApp}
         </button>

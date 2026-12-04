@@ -61,7 +61,7 @@ export default async function AnalyticsPage() {
             ].map(([label, value]) => (
               <div key={label} className="-mb-px -mr-px border-b border-r border-line px-4 py-4">
                 <p className="text-xs font-medium text-muted">{label}</p>
-                <p className="tabular mt-1 text-2xl font-bold tracking-tight text-navy">{value}</p>
+                <p className="tabular mt-1 text-2xl font-semibold tracking-tight text-navy">{value}</p>
               </div>
             ))}
           </section>
@@ -85,7 +85,7 @@ export default async function AnalyticsPage() {
                     <li key={t.title}>
                       <div className="flex items-baseline justify-between gap-3 text-sm">
                         <span className="min-w-0 truncate font-medium text-navy">{t.title}</span>
-                        <span className="tabular shrink-0 font-semibold text-navy">{t._sum.qty ?? 0} шт.</span>
+                        <span className="tabular shrink-0 font-medium text-navy">{t._sum.qty ?? 0} шт.</span>
                       </div>
                       <div className="mt-1 h-1.5 rounded-full bg-line">
                         <div className="h-full rounded-full bg-brand" style={{ width: `${((t._sum.qty ?? 0) / maxTop) * 100}%` }} />
@@ -103,7 +103,7 @@ export default async function AnalyticsPage() {
                   return (
                     <li key={s} className="flex items-center justify-between py-2 text-sm">
                       <span className="text-navy">{ORDER_STATUS_LABEL[s]}</span>
-                      <span className="tabular font-semibold text-navy">{n}</span>
+                      <span className="tabular font-medium text-navy">{n}</span>
                     </li>
                   );
                 })}
@@ -122,7 +122,7 @@ export default async function AnalyticsPage() {
               <li key={c.id}>
                 <div className="flex items-baseline justify-between gap-3 text-sm">
                   <span className="truncate font-medium text-navy">{c.nameRu}</span>
-                  <span className="tabular shrink-0 font-semibold text-navy">{c._count.products}</span>
+                  <span className="tabular shrink-0 font-medium text-navy">{c._count.products}</span>
                 </div>
                 <div className="mt-1 h-1.5 rounded-full bg-line">
                   <div className="h-full rounded-full bg-navy" style={{ width: `${(c._count.products / maxCat) * 100}%` }} />

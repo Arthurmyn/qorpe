@@ -15,7 +15,7 @@ type Option = { value: string; label: string; count: number };
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset className="border-t border-line pt-4 first:border-0 first:pt-0">
-      <legend className="mb-2.5 text-[15px] font-bold tracking-tight">{title}</legend>
+      <legend className="mb-2.5 text-[14px] font-semibold tracking-tight">{title}</legend>
       {children}
     </fieldset>
   );
@@ -34,12 +34,12 @@ function CheckGroup({
     <ul className="space-y-0.5">
       {options.map((o) => (
         <li key={o.value}>
-          <label className="flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-1 py-1 text-[14px] hover:bg-tint">
+          <label className="flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-1 py-1 text-[13px] hover:bg-tint">
             <input
               type="checkbox"
               checked={selected.includes(o.value)}
               onChange={() => onToggle(o.value)}
-              className="h-[18px] w-[18px] shrink-0 rounded border-line"
+              className="check"
             />
             <span className="min-w-0 flex-1 truncate">{o.label}</span>
             <span className="tabular text-xs text-muted">{o.count}</span>
@@ -95,8 +95,8 @@ export function FilterPanel({
               <Link
                 href={`/${lang}/catalog${filtersToQuery({ ...filters, category: undefined, page: 1 })}`}
                 scroll={false}
-                className={`flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1 text-[14px] hover:bg-tint ${
-                  !filters.category ? "bg-tint font-semibold text-brand" : ""
+                className={`flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1 text-[13px] hover:bg-tint ${
+                  !filters.category ? "bg-tint font-medium text-brand" : ""
                 }`}
               >
                 <LayersIcon width={18} height={18} />
@@ -109,8 +109,8 @@ export function FilterPanel({
                   href={`/${lang}/catalog${filtersToQuery({ ...filters, category: c.slug, page: 1 })}`}
                   scroll={false}
                   aria-current={filters.category === c.slug}
-                  className={`flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1 text-[14px] hover:bg-tint ${
-                    filters.category === c.slug ? "bg-tint font-semibold text-brand" : ""
+                  className={`flex min-h-9 items-center gap-2.5 rounded-lg px-2 py-1 text-[13px] hover:bg-tint ${
+                    filters.category === c.slug ? "bg-tint font-medium text-brand" : ""
                   }`}
                 >
                   <CategoryIcon name={c.icon} width={18} height={18} />
@@ -142,7 +142,7 @@ export function FilterPanel({
                 placeholder={`${name === "min" ? d.priceFrom : d.priceTo} ${(name === "min" ? facets.price!.min : facets.price!.max).toLocaleString("ru-RU")}`}
                 aria-label={`${d.price}: ${name === "min" ? d.priceFrom : d.priceTo}`}
                 onBlur={(e) => commitPrice(e.currentTarget.form!)}
-                className="tabular h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted focus:border-brand focus:shadow-[0_0_0_3px_rgba(7,85,201,0.14)]"
+                className="tabular h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted focus:border-brand focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_16%,transparent)]"
               />
             ))}
             <button type="submit" className="sr-only">{d.search}</button>
@@ -173,15 +173,15 @@ export function FilterPanel({
       )}
 
       <Section title={d.discount}>
-        <label className="flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-1 text-[14px] hover:bg-tint">
-          <input type="checkbox" checked={filters.discount} onChange={() => navigate({ discount: !filters.discount })} className="h-[18px] w-[18px] rounded border-line" />
+        <label className="flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-1 text-[13px] hover:bg-tint">
+          <input type="checkbox" checked={filters.discount} onChange={() => navigate({ discount: !filters.discount })} className="check" />
           {d.discountFrom10}
         </label>
       </Section>
 
       <Section title={d.availability}>
-        <label className="flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-1 text-[14px] hover:bg-tint">
-          <input type="checkbox" checked={filters.inStock} onChange={() => navigate({ inStock: !filters.inStock })} className="h-[18px] w-[18px] rounded border-line" />
+        <label className="flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg px-1 text-[13px] hover:bg-tint">
+          <input type="checkbox" checked={filters.inStock} onChange={() => navigate({ inStock: !filters.inStock })} className="check" />
           {d.onlyInStock}
         </label>
       </Section>
@@ -190,7 +190,7 @@ export function FilterPanel({
         <Link
           href={`/${lang}/catalog`}
           scroll={false}
-          className="press flex h-10 items-center justify-center rounded-xl border border-line text-sm font-semibold text-ink hover:border-brand hover:text-brand"
+          className="press flex h-10 items-center justify-center rounded-xl border border-line text-sm font-medium text-ink hover:border-brand hover:text-brand"
         >
           {d.reset}
         </Link>

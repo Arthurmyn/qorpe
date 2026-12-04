@@ -18,12 +18,12 @@ export function CategoryTiles({ lang, categories }: { lang: Locale; categories: 
           <li key={c.id} className="w-[104px] shrink-0 sm:w-auto">
             <Link
               href={`/${lang}/catalog?category=${c.slug}`}
-              className="press group flex h-full flex-col items-center gap-2.5 rounded-2xl border border-line bg-white px-2 py-4 text-center hover:border-brand/40 hover:shadow-[0_6px_16px_-8px_rgba(7,85,201,0.35)]"
+              className="press group flex h-full flex-col items-center gap-2.5 rounded-2xl border border-line bg-white px-2 py-4 text-center hover:border-brand/40 hover:shadow-[0_6px_16px_-8px_rgba(124,3,29,0.3)]"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-tint text-brand transition-colors duration-150 group-hover:bg-brand group-hover:text-white">
                 <CategoryIcon name={c.icon} width={26} height={26} />
               </span>
-              <span className="text-[13px] font-semibold leading-tight sm:text-sm">{c.name}</span>
+              <span className="text-[12px] font-medium leading-tight sm:text-sm">{c.name}</span>
             </Link>
           </li>
         ))}

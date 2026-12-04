@@ -61,13 +61,13 @@ export default async function OverviewPage() {
             className="press -mb-px -mr-px border-b border-r border-line px-4 py-4 transition-colors hover:bg-tint/60"
           >
             <p className="text-xs font-medium text-muted">{s.label}</p>
-            <p className={`tabular mt-1 text-3xl font-bold tracking-tight ${s.highlight ? "text-brand" : "text-navy"}`}>{s.value}</p>
+            <p className={`tabular mt-1 text-3xl font-semibold tracking-tight ${s.highlight ? "text-brand" : "text-navy"}`}>{s.value}</p>
           </Link>
         ))}
       </section>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
-        <Panel title="Последние заказы" actions={<Link href="/admin/orders" className="text-sm font-semibold text-brand hover:underline">Все заказы</Link>} flush>
+        <Panel title="Последние заказы" actions={<Link href="/admin/orders" className="text-sm font-medium text-brand hover:underline">Все заказы</Link>} flush>
           {recent.length === 0 ? (
             <EmptyState title="Заказов пока нет" description="Здесь появятся заказы, оформленные покупателями на сайте." />
           ) : (
@@ -76,14 +76,14 @@ export default async function OverviewPage() {
                 <li key={o.id}>
                   <Link href={`/admin/orders/${o.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-page">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-navy">
+                      <p className="truncate text-sm font-medium text-navy">
                         №{o.id} · {o.name}
                       </p>
                       <p className="tabular text-xs text-muted">
                         {formatDateTime(o.createdAt)} · {o._count.items} поз.
                       </p>
                     </div>
-                    <span className="tabular text-sm font-semibold text-navy">{formatPrice(o.total)}</span>
+                    <span className="tabular text-sm font-medium text-navy">{formatPrice(o.total)}</span>
                     <OrderStatusPill status={o.status} />
                   </Link>
                 </li>

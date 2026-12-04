@@ -43,13 +43,13 @@ function NavList({ newOrders, onNavigate }: { newOrders: number; onNavigate?: ()
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={`press group flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
-              active ? "bg-white/12 text-white" : "text-white/70 hover:bg-white/8 hover:text-white"
+              active ? "bg-tint text-brand" : "text-muted hover:bg-page hover:text-ink"
             }`}
           >
-            <Icon width={19} height={19} className={active ? "text-white" : "text-white/60 group-hover:text-white"} />
+            <Icon width={19} height={19} className={active ? "text-brand" : "text-muted group-hover:text-ink"} />
             <span className="flex-1">{item.label}</span>
             {"badge" in item && newOrders > 0 && (
-              <span className="tabular flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-xs font-semibold text-white">
+              <span className="tabular flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-xs font-medium text-white">
                 {newOrders}
               </span>
             )}
@@ -64,28 +64,28 @@ function SidebarBody({ newOrders, onNavigate }: { newOrders: number; onNavigate?
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 pb-5 pt-5">
-        <Logo tone="light" />
-        <p className="mt-1 pl-10 text-xs text-white/50">Панель управления</p>
+        <Logo />
+        <p className="mt-1 pl-10 text-xs text-muted">Панель управления</p>
       </div>
       <div className="flex-1 overflow-y-auto px-3">
         <NavList newOrders={newOrders} onNavigate={onNavigate} />
       </div>
-      <div className="mt-4 flex flex-col gap-0.5 border-t border-white/10 p-3">
+      <div className="mt-4 flex flex-col gap-0.5 border-t border-line p-3">
         <a
           href="/"
           target="_blank"
           rel="noreferrer"
-          className="press flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-white/70 hover:bg-white/8 hover:text-white"
+          className="press flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted hover:bg-page hover:text-ink"
         >
-          <ExternalIcon width={19} height={19} className="text-white/60" />
+          <ExternalIcon width={19} height={19} className="text-muted" />
           Открыть сайт
         </a>
         <form action={logout}>
           <button
             type="submit"
-            className="press flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-white/70 hover:bg-white/8 hover:text-white"
+            className="press flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted hover:bg-page hover:text-ink"
           >
-            <ArrowLeftIcon width={19} height={19} className="text-white/60" />
+            <ArrowLeftIcon width={19} height={19} className="text-muted" />
             Выйти
           </button>
         </form>
@@ -94,7 +94,7 @@ function SidebarBody({ newOrders, onNavigate }: { newOrders: number; onNavigate?
   );
 }
 
-/** Dark navy sidebar on desktop; the same menu as a left drawer under 1024px. */
+/** White sidebar on desktop; the same menu as a left drawer under 1024px. */
 export function AdminShell({ newOrders, children }: { newOrders: number; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -114,23 +114,23 @@ export function AdminShell({ newOrders, children }: { newOrders: number; childre
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
-      <aside className="sticky top-0 hidden h-screen bg-navy lg:block">
+      <aside className="sticky top-0 hidden h-screen border-r border-line bg-white lg:block">
         <SidebarBody newOrders={newOrders} />
       </aside>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 bg-navy px-3 lg:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-white px-3 lg:hidden">
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Открыть меню"
           aria-haspopup="dialog"
-          className="press flex h-10 w-10 items-center justify-center rounded-lg text-white hover:bg-white/10"
+          className="press flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-page"
         >
           <MenuIcon width={22} height={22} />
         </button>
-        <Logo tone="light" />
+        <Logo />
         {newOrders > 0 && (
-          <Link href="/admin/orders?status=NEW" className="tabular ml-auto rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
+          <Link href="/admin/orders?status=NEW" className="tabular ml-auto rounded-full bg-brand px-3 py-1 text-xs font-medium text-white">
             Новых заказов: {newOrders}
           </Link>
         )}
@@ -145,13 +145,13 @@ export function AdminShell({ newOrders, children }: { newOrders: number; childre
         aria-label="Меню"
         tabIndex={-1}
         inert={!open}
-        className="sheet fixed inset-y-0 left-0 z-50 w-[280px] max-w-[85vw] -translate-x-full bg-navy outline-none data-[open=true]:translate-x-0 lg:hidden"
+        className="sheet fixed inset-y-0 left-0 z-50 w-[280px] max-w-[85vw] -translate-x-full bg-white outline-none data-[open=true]:translate-x-0 lg:hidden"
       >
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Закрыть меню"
-          className="press absolute right-2 top-3 flex h-10 w-10 items-center justify-center rounded-lg text-white/80 hover:bg-white/10"
+          className="press absolute right-2 top-3 flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-page"
         >
           <CloseIcon width={20} height={20} />
         </button>

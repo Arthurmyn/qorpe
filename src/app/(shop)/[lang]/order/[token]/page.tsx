@@ -55,9 +55,9 @@ async function Confirmation({ params }: Pick<PageProps<"/[lang]/order/[token]">,
       </span>
       <h1 className="display-lg mt-5">{d.orderAccepted}</h1>
       <p className="tabular mt-1 text-muted">
-        {d.orderNumber}: <span className="font-bold text-ink">{number}</span>
+        {d.orderNumber}: <span className="font-semibold text-ink">{number}</span>
       </p>
-      <p className="mx-auto mt-3 max-w-[46ch] text-ink/85">{d.orderSuccessText}</p>
+      <p className="mx-auto mt-3 max-w-[46ch] text-ink">{d.orderSuccessText}</p>
 
       <ul className="mt-6 divide-y divide-line rounded-xl border border-line text-left">
         {order.items.map((i, n) => (
@@ -69,10 +69,10 @@ async function Confirmation({ params }: Pick<PageProps<"/[lang]/order/[token]">,
               <p className="line-clamp-2 font-medium">{i.title}</p>
               <p className="tabular text-muted">{i.size ? `${i.size} · ` : ""}{i.qty} × {formatPrice(i.price)}</p>
             </div>
-            <p className="tabular text-sm font-bold">{formatPrice(i.price * i.qty)}</p>
+            <p className="tabular text-sm font-semibold">{formatPrice(i.price * i.qty)}</p>
           </li>
         ))}
-        <li className="tabular flex items-baseline justify-between p-3 text-lg font-bold">
+        <li className="tabular flex items-baseline justify-between p-3 text-lg font-semibold">
           <span>{d.total}</span>
           <span>{formatPrice(order.total)}</span>
         </li>
@@ -80,12 +80,12 @@ async function Confirmation({ params }: Pick<PageProps<"/[lang]/order/[token]">,
 
       <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
         {wa && (
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="press flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1ea952] px-6 font-semibold text-white hover:brightness-95">
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="press flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1ea952] px-6 font-medium text-white hover:brightness-95">
             <WhatsAppIcon width={22} height={22} />
             {d.sendWhatsApp}
           </a>
         )}
-        <Link href={`/${lang}`} className="press flex h-12 items-center justify-center rounded-xl border border-line px-6 font-semibold hover:border-brand hover:text-brand">
+        <Link href={`/${lang}`} className="press flex h-12 items-center justify-center rounded-xl border border-line px-6 font-medium hover:border-brand hover:text-brand">
           {d.backToShop}
         </Link>
       </div>

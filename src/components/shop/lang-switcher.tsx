@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
 
 const LABEL: Record<Locale, string> = { ru: "RU", kk: "ҚАЗ" };
 
-export function LangSwitcher({ lang }: { lang: Locale }) {
+export function LangSwitcher({ lang, className = "" }: { lang: Locale; className?: string }) {
   const router = useRouter();
   const target: Locale = lang === "ru" ? "kk" : "ru";
 
@@ -20,7 +20,7 @@ export function LangSwitcher({ lang }: { lang: Locale }) {
       type="button"
       onClick={switchLang}
       aria-label={`${LABEL[target]}`}
-      className="press h-10 rounded-xl px-2 text-sm font-bold text-muted hover:bg-tint hover:text-brand"
+      className={`press h-10 rounded-xl px-2 text-sm font-semibold text-muted hover:bg-tint hover:text-brand ${className}`}
     >
       {LABEL[target]}
     </button>

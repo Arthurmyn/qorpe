@@ -62,7 +62,7 @@ function Section({ id, title, hint, children }: { id: string; title: string; hin
   return (
     <section aria-labelledby={id} className="rounded-xl border border-line bg-white">
       <div className="border-b border-line px-5 py-3.5">
-        <h2 id={id} className="text-base font-semibold text-navy">{title}</h2>
+        <h2 id={id} className="text-base font-medium text-navy">{title}</h2>
         {hint && <p className="mt-0.5 text-sm text-muted">{hint}</p>}
       </div>
       <div className="space-y-4 p-5">{children}</div>
@@ -76,7 +76,7 @@ function Field({ label, error, hint, children }: { label: string; error?: string
       <span className="mb-1.5 block text-sm font-medium text-navy">{label}</span>
       {children}
       {hint && !error && <span className="mt-1 block text-xs text-muted">{hint}</span>}
-      {error && <span role="alert" className="mt-1 block text-xs font-semibold text-sale">{error}</span>}
+      {error && <span role="alert" className="mt-1 block text-xs font-medium text-sale">{error}</span>}
     </label>
   );
 }
@@ -225,7 +225,7 @@ export function ProductForm({
                     <div className="relative aspect-[3/4] overflow-hidden rounded-lg border border-line bg-tint">
                       <Image src={img.url} alt={`Фото ${i + 1}`} fill sizes="160px" unoptimized className="object-cover" />
                       {i === 0 && (
-                        <span className="absolute left-1.5 top-1.5 rounded-md bg-navy px-1.5 py-0.5 text-[11px] font-semibold text-white">Обложка</span>
+                        <span className="absolute left-1.5 top-1.5 rounded-md bg-navy px-1.5 py-0.5 text-[11px] font-medium text-white">Обложка</span>
                       )}
                     </div>
                     <div className="flex items-center justify-between gap-1">
@@ -263,11 +263,11 @@ export function ProductForm({
               }`}
             >
               <PlusIcon width={22} height={22} className="text-brand" />
-              <span className="font-semibold text-navy">{uploading ? "Загружаем…" : "Выбрать или перетащить фото"}</span>
+              <span className="font-medium text-navy">{uploading ? "Загружаем…" : "Выбрать или перетащить фото"}</span>
               <span className="text-xs text-muted">JPG, PNG, WebP. Конвертируются в WebP автоматически.</span>
             </button>
             {(uploadError || errors.images) && (
-              <p role="alert" className="text-sm font-semibold text-sale">{uploadError ?? errors.images}</p>
+              <p role="alert" className="text-sm font-medium text-sale">{uploadError ?? errors.images}</p>
             )}
           </Section>
 
@@ -341,7 +341,7 @@ export function ProductForm({
                     role="radio"
                     aria-checked={v.published === value}
                     onClick={() => set("published", value)}
-                    className={`press h-9 rounded-md text-sm font-semibold transition-colors ${
+                    className={`press h-9 rounded-md text-sm font-medium transition-colors ${
                       v.published === value ? "bg-white text-navy shadow-[0_0_0_1px_var(--color-line)]" : "text-muted hover:text-navy"
                     }`}
                   >
@@ -355,7 +355,7 @@ export function ProductForm({
                 ? "Товар виден покупателям сразу после сохранения. Нужно хотя бы одно фото."
                 : "Черновик не показывается на сайте. Можно вернуться и опубликовать позже."}
             </p>
-            {errors.images && <p role="alert" className="text-sm font-semibold text-sale">{errors.images}</p>}
+            {errors.images && <p role="alert" className="text-sm font-medium text-sale">{errors.images}</p>}
           </Section>
         </aside>
       </div>

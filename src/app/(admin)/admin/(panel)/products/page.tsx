@@ -118,19 +118,19 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
                     <td className={ui.td}>
                       <div className="flex items-center gap-3">
                         <Thumb imageKey={p.images[0]?.key} />
-                        <Link href={`/admin/products/${p.id}`} className="line-clamp-2 max-w-[220px] font-semibold text-navy hover:text-brand">
+                        <Link href={`/admin/products/${p.id}`} className="line-clamp-2 max-w-[220px] font-medium text-navy hover:text-brand">
                           {p.titleRu}
                         </Link>
                       </div>
                     </td>
                     <td className={`${ui.td} text-muted`}>{p.category.nameRu}</td>
                     <td className={`${ui.td} tabular whitespace-nowrap`}>
-                      <span className="font-semibold text-navy">{formatPrice(p.price)}</span>
+                      <span className="font-medium text-navy">{formatPrice(p.price)}</span>
                       {p.oldPrice && p.oldPrice > p.price && (
                         <span className="ml-2 text-xs text-muted line-through">{formatPrice(p.oldPrice)}</span>
                       )}
                     </td>
-                    <td className={`${ui.td} tabular ${p.stock === 0 ? "font-semibold text-sale" : ""}`}>{p.stock === 0 ? "Нет" : p.stock}</td>
+                    <td className={`${ui.td} tabular ${p.stock === 0 ? "font-medium text-sale" : ""}`}>{p.stock === 0 ? "Нет" : p.stock}</td>
                     <td className={ui.td}><PublishPill published={p.published} /></td>
                     <td className={`${ui.td} whitespace-nowrap`}>
                       <RowActions id={p.id} title={p.titleRu} published={p.published} />
@@ -146,15 +146,15 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
                   <div className="flex gap-3">
                     <Thumb imageKey={p.images[0]?.key} />
                     <div className="min-w-0 flex-1">
-                      <Link href={`/admin/products/${p.id}`} className="line-clamp-2 text-sm font-semibold text-navy">{p.titleRu}</Link>
+                      <Link href={`/admin/products/${p.id}`} className="line-clamp-2 text-sm font-medium text-navy">{p.titleRu}</Link>
                       <p className="mt-0.5 text-xs text-muted">{p.category.nameRu}</p>
                       <p className="tabular mt-1 text-sm">
-                        <span className="font-semibold text-navy">{formatPrice(p.price)}</span>
+                        <span className="font-medium text-navy">{formatPrice(p.price)}</span>
                         {p.oldPrice && p.oldPrice > p.price && <span className="ml-2 text-xs text-muted line-through">{formatPrice(p.oldPrice)}</span>}
                       </p>
                       <p className="mt-1.5 flex items-center gap-2 text-xs">
                         <PublishPill published={p.published} />
-                        <span className={`tabular ${p.stock === 0 ? "font-semibold text-sale" : "text-muted"}`}>
+                        <span className={`tabular ${p.stock === 0 ? "font-medium text-sale" : "text-muted"}`}>
                           {p.stock === 0 ? "Нет в наличии" : `Остаток: ${p.stock}`}
                         </span>
                       </p>

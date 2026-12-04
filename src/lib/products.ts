@@ -280,3 +280,19 @@ export async function getBanners(): Promise<string[]> {
   const rows = await db.banner.findMany({ where: { active: true }, orderBy: [{ position: "asc" }, { id: "asc" }] });
   return rows.map((b) => imageUrl(b.imageKey));
 }
+
+/** Slugs for sitemap.xml: every category and every published product that has a photo. */
+export async function getSitemapData(): Promise<{ categories: string[]; products: { slug: string; updatedAt: Date }[] }> {
+  "use cache";
+  cacheTag("products", "categories");
+  cacheLife("hours");
+  const [categories, products] = await Promise.all([
+    db.category.findMany({ select: { slug: true }, orderBy: [{ sortOrder: "asc" }, { id: "asc" }] }),
+    db.product.findMany({
+      where: { published: true, images: { some: {} } },
+      select: { slug: true, updatedAt: true },
+      orderBy: { updatedAt: "desc" },
+    }),
+  ]);
+  return { categories: categories.map((c) => c.slug), products };
+}

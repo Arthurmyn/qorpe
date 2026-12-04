@@ -21,7 +21,7 @@ export function LoginForm() {
         />
       </label>
       {state.error && (
-        <p role="alert" className="text-sm font-semibold text-sale">
+        <p role="alert" className="text-sm font-medium text-sale">
           {state.error}
         </p>
       )}

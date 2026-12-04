@@ -14,7 +14,7 @@ export function FavoritesView({ lang }: { lang: Locale }) {
 
   return (
     <section className="mt-4">
-      <h1 className="mb-3 px-1 text-2xl font-bold sm:text-3xl">{d.favorites}</h1>
+      <h1 className="mb-3 px-1 text-2xl font-semibold sm:text-3xl">{d.favorites}</h1>
 
       {state.status === "error" && (
         <p role="alert" className="rounded-2xl bg-white p-8 text-center text-sale">
@@ -24,9 +24,9 @@ export function FavoritesView({ lang }: { lang: Locale }) {
       {state.status === "loading" && <p className="rounded-2xl bg-white p-8 text-center text-muted">{d.loading}</p>}
       {state.status === "ready" && state.products.length === 0 && (
         <div className="rounded-2xl bg-white p-10 text-center">
-          <p className="text-xl font-bold">{d.emptyFavorites}</p>
+          <p className="text-xl font-semibold">{d.emptyFavorites}</p>
           <p className="mt-1 text-muted">{d.emptyFavoritesHint}</p>
-          <Link href={`/${lang}`} className="mt-5 inline-block rounded-xl bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark">
+          <Link href={`/${lang}`} className="mt-5 inline-block rounded-xl bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark">
             {d.toCatalog}
           </Link>
         </div>

@@ -38,9 +38,9 @@ export function CartView({ lang }: { lang: Locale }) {
           <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-tint text-brand">
             <CartIcon width={32} height={32} />
           </span>
-          <p className="mt-4 text-xl font-bold tracking-tight">{d.emptyCart}</p>
+          <p className="mt-4 text-xl font-semibold tracking-tight">{d.emptyCart}</p>
           <p className="mt-1 max-w-[40ch] text-muted">{d.emptyCartHint}</p>
-          <Link href={`/${lang}/catalog`} className="press mt-6 inline-flex h-12 items-center rounded-xl bg-brand px-7 font-semibold text-white hover:bg-brand-dark">
+          <Link href={`/${lang}/catalog`} className="press mt-6 inline-flex h-12 items-center rounded-xl bg-brand px-7 font-medium text-white hover:bg-brand-dark">
             {d.toCatalog}
           </Link>
         </div>
@@ -81,12 +81,12 @@ export function CartView({ lang }: { lang: Locale }) {
                     <button type="button" aria-label={d.decrease} onClick={() => setCartQty(item.id, item.size, item.qty - 1)} className="press flex h-10 w-10 items-center justify-center rounded-l-xl hover:bg-tint">
                       <MinusIcon width={16} height={16} />
                     </button>
-                    <span className="tabular w-8 text-center text-sm font-semibold" aria-live="polite">{item.qty}</span>
+                    <span className="tabular w-8 text-center text-sm font-medium" aria-live="polite">{item.qty}</span>
                     <button type="button" aria-label={d.increase} onClick={() => setCartQty(item.id, item.size, item.qty + 1)} className="press flex h-10 w-10 items-center justify-center rounded-r-xl hover:bg-tint">
                       <PlusIcon width={16} height={16} />
                     </button>
                   </div>
-                  <p className="tabular text-lg font-bold tracking-tight">{formatPrice(item.price * item.qty)}</p>
+                  <p className="tabular text-lg font-semibold tracking-tight">{formatPrice(item.price * item.qty)}</p>
                 </div>
               </div>
             </li>
@@ -98,15 +98,15 @@ export function CartView({ lang }: { lang: Locale }) {
             <span>{d.items} ({cartCount(items)})</span>
             <span className="tabular">{formatPrice(total)}</span>
           </div>
-          <div className="flex items-baseline justify-between border-t border-line pt-3 text-xl font-bold tracking-tight">
+          <div className="flex items-baseline justify-between border-t border-line pt-3 text-xl font-semibold tracking-tight">
             <span>{d.total}</span>
             <span className="tabular">{formatPrice(total)}</span>
           </div>
           <p className="text-sm text-muted">{d.deliveryHint}</p>
-          <Link href={`/${lang}/checkout`} className="press flex h-12 w-full items-center justify-center rounded-xl bg-brand font-semibold text-white hover:bg-brand-dark">
+          <Link href={`/${lang}/checkout`} className="press flex h-12 w-full items-center justify-center rounded-xl bg-brand font-medium text-white hover:bg-brand-dark">
             {d.checkout}
           </Link>
-          <Link href={`/${lang}/catalog`} className="press flex h-11 w-full items-center justify-center rounded-xl border border-line font-semibold hover:border-brand hover:text-brand">
+          <Link href={`/${lang}/catalog`} className="press flex h-11 w-full items-center justify-center rounded-xl border border-line font-medium hover:border-brand hover:text-brand">
             {d.continueShopping}
           </Link>
         </aside>

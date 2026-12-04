@@ -44,7 +44,7 @@ export function SearchBox({ lang, recommended }: { lang: Locale; recommended: Pr
       <form
         role="search"
         onSubmit={onSubmit}
-        className="flex h-11 overflow-hidden rounded-xl border border-line bg-white transition-[border-color,box-shadow] duration-150 focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(7,85,201,0.14)]"
+        className="flex h-11 overflow-hidden rounded-[14px] border-2 border-brand bg-white transition-shadow duration-150 focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand)_18%,transparent)] lg:h-[40px]"
       >
         <input
           type="search"
@@ -63,25 +63,25 @@ export function SearchBox({ lang, recommended }: { lang: Locale; recommended: Pr
         <button
           type="submit"
           aria-label={d.search}
-          className="press flex w-12 items-center justify-center bg-brand text-white hover:bg-brand-dark"
+          className="press flex w-12 items-center justify-center bg-brand text-white hover:bg-brand-dark lg:w-12"
         >
-          <SearchIcon width={22} height={22} />
+          <SearchIcon width={24} height={24} strokeWidth={2} />
         </button>
       </form>
 
       {showPanel && (
         <div
           id={panelId}
-          className="animate-menu-in absolute inset-x-0 top-full z-50 mt-2 grid max-h-[70vh] origin-top gap-6 overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-[0_12px_32px_-8px_rgba(11,35,72,0.25)] md:grid-cols-[1fr_1.4fr]"
+          className="animate-menu-in absolute inset-x-0 top-full z-50 mt-3 grid max-h-[70vh] origin-top gap-6 overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.2)] md:grid-cols-[1fr_1.4fr]"
         >
           {history.length > 0 && (
             <section>
               <div className="mb-3 flex items-baseline gap-3">
-                <h2 className="text-lg font-bold tracking-tight">{d.history}</h2>
+                <h2 className="text-lg font-semibold tracking-tight">{d.history}</h2>
                 <button
                   type="button"
                   onClick={clearSearchHistory}
-                  className="text-sm font-semibold text-brand hover:underline"
+                  className="text-sm font-medium text-brand hover:underline"
                 >
                   {d.clear}
                 </button>
@@ -107,7 +107,7 @@ export function SearchBox({ lang, recommended }: { lang: Locale; recommended: Pr
 
           {recommended.length > 0 && (
             <section className={history.length === 0 ? "md:col-span-2" : undefined}>
-              <h2 className="mb-3 text-lg font-bold tracking-tight">{d.recommended}</h2>
+              <h2 className="mb-3 text-lg font-semibold tracking-tight">{d.recommended}</h2>
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-2">
                 {recommended.map((p) => (
                   <li key={p.id}>
@@ -117,7 +117,7 @@ export function SearchBox({ lang, recommended }: { lang: Locale; recommended: Pr
                           <Image src={p.image} alt="" fill sizes="160px" unoptimized className="object-cover" />
                         )}
                       </div>
-                      <p className="mt-1.5 text-base font-bold">{formatPrice(p.price)}</p>
+                      <p className="mt-1.5 text-base font-semibold">{formatPrice(p.price)}</p>
                       <p className="line-clamp-2 text-sm text-ink">{p.title}</p>
                     </Link>
                   </li>

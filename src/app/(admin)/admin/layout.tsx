@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
     <html lang="ru" className="h-full antialiased">
-      <body className="min-h-full">{children}</body>
+      <body className="theme-admin min-h-full">{children}</body>
     </html>
   );
 }

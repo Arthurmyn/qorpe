@@ -31,7 +31,7 @@ npm run dev
 | `SESSION_SECRET` | секрет подписи сессии, 32+ символа: `openssl rand -base64 32` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | номер WhatsApp цифрами, например `77001234567` |
 | `NEXT_PUBLIC_PHONE_NUMBER` | телефон для кнопки «Позвонить» |
-| `NEXT_PUBLIC_SITE_URL` | публичный адрес сайта |
+| `NEXT_PUBLIC_SITE_URL` | публичный адрес сайта для canonical, sitemap, Open Graph и JSON-LD. По умолчанию `https://qorpe.kz`; для локальной разработки задайте свой. Читается на этапе сборки |
 | `STORAGE_DRIVER` | `local` (по умолчанию) или `s3` |
 | `UPLOADS_DIR` | папка для фото при `local` (по умолчанию `./uploads`) |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_PUBLIC_URL` | при `STORAGE_DRIVER=s3` (AWS S3, Cloudflare R2 и т. п.) |
@@ -49,6 +49,17 @@ npm run dev
 - Задайте надёжные `ADMIN_PASSWORD` и `SESSION_SECRET`.
 - Лимит попыток входа хранится в памяти процесса: при нескольких инстансах вынесите его во внешнее хранилище.
 - `npm run build && npm start`. Сборка читает БД (каталог попадает в статическую оболочку), поэтому миграции применяйте до сборки.
+
+## SEO и домен qorpe.kz
+
+- Базовый адрес сайта: `https://qorpe.kz` (`src/lib/site.ts`). Из него строятся canonical и hreflang (`ru`, `kk`, `x-default`), Open Graph/Twitter, `sitemap.xml` (главная, каталог, категории, опубликованные товары), `robots.txt` и `manifest.webmanifest`.
+- На странице товара есть микроразметка Product (цена в KZT, наличие, фото; без рейтингов) и BreadcrumbList, на главной Organization и WebSite с поиском.
+- Корзина, оформление, избранное, подтверждение заказа и админка закрыты от индексации; страницы поиска и фильтров каталога помечены `noindex, follow`.
+- После запуска добавьте сайт в Google Search Console и Яндекс Вебмастер и отправьте `https://qorpe.kz/sitemap.xml`.
+
+### Хостинг
+
+GitHub Pages отдаёт только статические файлы, а Qorpe это серверное приложение (Next.js, БД, вход в админку, загрузка фото, заказы), поэтому на Pages оно не заработает. Подходит любой хостинг с Node.js: VPS (`npm run build && npm start` за nginx/Caddy с HTTPS) или Render/Railway/Fly с постоянным диском. На serverless (Vercel) нужны Postgres и `STORAGE_DRIVER=s3`. DNS: `A`-запись или `CNAME` для `qorpe.kz` на выбранный хостинг, `www` редиректом на основной домен.
 
 ## Структура
 

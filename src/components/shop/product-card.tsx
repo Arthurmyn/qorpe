@@ -11,44 +11,44 @@ export function ProductCard({ product, lang, priority = false }: { product: Prod
   const onSale = product.discount !== null;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-[box-shadow,border-color] duration-200 ease-out hover:border-brand/30 hover:shadow-[0_12px_28px_-14px_rgba(11,35,72,0.35)]">
-      <Link href={`/${lang}/p/${product.slug}`} className="flex flex-1 flex-col rounded-2xl">
-        <div className="relative aspect-[3/4] overflow-hidden bg-page">
+    <article className="group relative flex flex-col">
+      <Link href={`/${lang}/p/${product.slug}`} className="flex flex-1 flex-col rounded-xl">
+        <div className="relative aspect-[5/4] overflow-hidden rounded-xl bg-tint">
           {product.image ? (
             <Image
               src={product.image}
               alt={product.title}
               fill
-              sizes="(min-width:1280px) 260px, (min-width:1024px) 22vw, (min-width:640px) 30vw, 46vw"
+              sizes="(min-width:1280px) 190px, (min-width:1024px) 22vw, (min-width:640px) 30vw, 46vw"
               unoptimized
               priority={priority}
               className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-4xl font-extrabold text-line">Q</div>
+            <div className="flex h-full items-center justify-center text-4xl font-bold text-line">Q</div>
           )}
           {onSale && (
-            <span className="absolute left-2 top-2 rounded-md bg-sale px-1.5 py-1 text-xs font-bold leading-none text-white tabular">
+            <span className="tabular absolute bottom-1 left-[7px] flex h-[22px] items-center rounded-lg bg-sale px-2 text-sm font-semibold leading-none text-white">
               −{product.discount}%
             </span>
           )}
           {product.badge && (
-            <span className="absolute bottom-2 left-2 rounded-md bg-navy/90 px-2 py-1 text-xs font-semibold leading-none text-white">
+            <span className="absolute left-[7px] top-[7px] rounded-md bg-navy px-2 py-1 text-xs font-medium leading-none text-white">
               {product.badge}
             </span>
           )}
         </div>
 
-        <div className="flex flex-1 flex-col gap-1 px-3 pb-3.5 pt-2.5">
+        <div className="flex flex-1 flex-col gap-0.5 pt-2.5">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="tabular text-[19px] font-bold leading-6 tracking-tight">{formatPrice(product.price)}</span>
+            <span className="tabular text-[15px] font-semibold leading-6 tracking-tight text-price">{formatPrice(product.price)}</span>
             {onSale && product.oldPrice && (
-              <s className="tabular text-[13px] text-muted">{formatPrice(product.oldPrice)}</s>
+              <s className="tabular text-sm text-muted">{formatPrice(product.oldPrice)}</s>
             )}
           </div>
-          <h3 className="line-clamp-2 text-[14px] leading-[1.35] text-ink">{product.title}</h3>
+          <h3 className="mt-0.5 line-clamp-2 text-base leading-[1.3] text-ink">{product.title}</h3>
           <p className={`mt-auto flex items-center gap-1.5 pt-1 text-xs font-medium ${product.inStock ? "text-ok" : "text-muted"}`}>
-            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${product.inStock ? "bg-ok" : "bg-muted/60"}`} />
+            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${product.inStock ? "bg-ok" : "bg-muted"}`} />
             {product.inStock ? d.inStock : d.outOfStock}
           </p>
         </div>
@@ -58,7 +58,7 @@ export function ProductCard({ product, lang, priority = false }: { product: Prod
         productId={product.id}
         addLabel={d.addToFavorites}
         removeLabel={d.removeFromFavorites}
-        className="absolute right-2 top-2"
+        className="absolute right-[7px] top-[7px] !h-8 !w-8"
       />
     </article>
   );
@@ -67,8 +67,8 @@ export function ProductCard({ product, lang, priority = false }: { product: Prod
 export function ProductGrid({ children, dense = false }: { children: React.ReactNode; dense?: boolean }) {
   return (
     <div
-      className={`grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 ${
-        dense ? "lg:grid-cols-3 xl:grid-cols-4" : "lg:grid-cols-4 xl:grid-cols-5"
+      className={`grid grid-cols-2 gap-x-2.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 ${
+        dense ? "lg:grid-cols-3 xl:grid-cols-4" : "lg:grid-cols-4 xl:grid-cols-6"
       }`}
     >
       {children}
@@ -78,9 +78,9 @@ export function ProductGrid({ children, dense = false }: { children: React.React
 
 export function ProductCardSkeleton() {
   return (
-    <div aria-hidden className="overflow-hidden rounded-2xl border border-line bg-white">
-      <div className="animate-shimmer aspect-[3/4] bg-page" />
-      <div className="space-y-2 p-3">
+    <div aria-hidden>
+      <div className="animate-shimmer aspect-[5/4] rounded-xl bg-tint" />
+      <div className="space-y-2 pt-2.5">
         <div className="animate-shimmer h-5 w-24 rounded bg-page" />
         <div className="animate-shimmer h-4 w-full rounded bg-page" />
         <div className="animate-shimmer h-3 w-16 rounded bg-page" />

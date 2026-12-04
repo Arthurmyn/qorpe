@@ -221,3 +221,11 @@ export const ExternalIcon = (p: IconProps) => (
     <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
   </svg>
 );
+
+export const SlidersIcon = (p: IconProps) => (
+  <svg {...base} strokeWidth={2} {...p}>
+    <path d="M3 8h8M17 8h4M3 16h3M12 16h9" />
+    <circle cx="14" cy="8" r="2.6" />
+    <circle cx="9" cy="16" r="2.6" />
+  </svg>
+);

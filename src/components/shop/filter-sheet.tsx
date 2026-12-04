@@ -45,7 +45,7 @@ export function FilterSheet({
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="press flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold hover:border-brand hover:text-brand"
+        className="press flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-medium hover:border-brand hover:text-brand"
       >
         <FilterIcon width={18} height={18} />
         {d.filters}
@@ -64,7 +64,7 @@ export function FilterSheet({
         className="sheet fixed inset-x-0 bottom-0 z-[51] flex max-h-[88dvh] translate-y-full flex-col rounded-t-3xl bg-white outline-none data-[open=true]:translate-y-0"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
-          <h2 className="text-lg font-bold tracking-tight">{d.filters}</h2>
+          <h2 className="text-lg font-semibold tracking-tight">{d.filters}</h2>
           <button type="button" onClick={() => setOpen(false)} aria-label={d.close} className="press flex h-11 w-11 items-center justify-center rounded-full hover:bg-tint">
             <CloseIcon width={22} height={22} />
           </button>
@@ -76,7 +76,7 @@ export function FilterSheet({
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="press h-12 w-full rounded-xl bg-brand font-semibold text-white hover:bg-brand-dark"
+            className="press h-12 w-full rounded-xl bg-brand font-medium text-white hover:bg-brand-dark"
           >
             {t(d.showResults, { n: total })}
           </button>

@@ -18,7 +18,7 @@ export function BarChart({
         {data.map((d) => (
           <div key={d.label} className="group relative flex h-full min-w-0 flex-1 flex-col justify-end" title={`${d.label}: ${format(d.value)} ${unit}`}>
             {d.value > 0 && data.length <= 16 && (
-              <span className="tabular mb-0.5 text-center text-[10px] font-semibold text-navy">{format(d.value)}</span>
+              <span className="tabular mb-0.5 text-center text-[10px] font-medium text-navy">{format(d.value)}</span>
             )}
             <div
               className={`w-full rounded-t-[3px] transition-colors ${d.value > 0 ? "bg-brand group-hover:bg-brand-dark" : "bg-line"}`}

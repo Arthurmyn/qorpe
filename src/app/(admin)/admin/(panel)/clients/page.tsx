@@ -72,13 +72,13 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
               <tbody className="divide-y divide-line">
                 {clients.map((c) => (
                   <tr key={c.phone} className="transition-colors hover:bg-page/50">
-                    <td className={`${ui.td} font-semibold text-navy`}>{c.name}</td>
+                    <td className={`${ui.td} font-medium text-navy`}>{c.name}</td>
                     <td className={`${ui.td} tabular`}>+{c.phone}</td>
                     <td className={`${ui.td} text-muted`}>{c.city || "—"}</td>
                     <td className={`${ui.td} tabular`}>
-                      <Link href={`/admin/orders?q=${c.phone}`} className="font-semibold text-brand hover:underline">{c.orders}</Link>
+                      <Link href={`/admin/orders?q=${c.phone}`} className="font-medium text-brand hover:underline">{c.orders}</Link>
                     </td>
-                    <td className={`${ui.td} tabular font-semibold text-navy`}>{formatPrice(c.spent)}</td>
+                    <td className={`${ui.td} tabular font-medium text-navy`}>{formatPrice(c.spent)}</td>
                     <td className={`${ui.td} tabular whitespace-nowrap text-muted`}>{formatDateTime(c.last)}</td>
                     <td className={ui.td}><Contact phone={c.phone} name={c.name} /></td>
                   </tr>
@@ -88,10 +88,10 @@ export default async function ClientsPage({ searchParams }: PageProps<"/admin/cl
             <ul className="divide-y divide-line md:hidden">
               {clients.map((c) => (
                 <li key={c.phone} className="p-3">
-                  <p className="text-sm font-semibold text-navy">{c.name}</p>
+                  <p className="text-sm font-medium text-navy">{c.name}</p>
                   <p className="tabular text-xs text-muted">+{c.phone}{c.city ? ` · ${c.city}` : ""}</p>
                   <p className="tabular mt-1 text-xs text-muted">
-                    Заказов: <Link href={`/admin/orders?q=${c.phone}`} className="font-semibold text-brand">{c.orders}</Link> · {formatPrice(c.spent)}
+                    Заказов: <Link href={`/admin/orders?q=${c.phone}`} className="font-medium text-brand">{c.orders}</Link> · {formatPrice(c.spent)}
                   </p>
                   <div className="mt-2"><Contact phone={c.phone} name={c.name} /></div>
                 </li>

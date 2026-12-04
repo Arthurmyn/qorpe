@@ -39,7 +39,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
                 <div className="relative aspect-[5/2] bg-tint">
                   <Image src={imageUrl(b.imageKey)} alt={`Баннер ${i + 1}`} fill sizes="(min-width:640px) 400px, 100vw" unoptimized className={`object-cover ${b.active ? "" : "opacity-40"}`} />
                   {!b.active && (
-                    <span className="absolute left-2 top-2 rounded-md bg-navy px-2 py-0.5 text-xs font-semibold text-white">Скрыт</span>
+                    <span className="absolute left-2 top-2 rounded-md bg-navy px-2 py-0.5 text-xs font-medium text-white">Скрыт</span>
                   )}
                 </div>
                 <div className="flex items-center gap-1 p-2">
@@ -82,11 +82,11 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
         <dl className="divide-y divide-line text-sm">
           <div className="flex items-center justify-between py-2.5">
             <dt className="text-navy">WhatsApp для заказов</dt>
-            <dd className={whatsapp ? "font-semibold text-ok" : "font-semibold text-sale"}>{whatsapp ? "Настроен" : "Не задан: NEXT_PUBLIC_WHATSAPP_NUMBER"}</dd>
+            <dd className={whatsapp ? "font-medium text-ok" : "font-medium text-sale"}>{whatsapp ? "Настроен" : "Не задан: NEXT_PUBLIC_WHATSAPP_NUMBER"}</dd>
           </div>
           <div className="flex items-center justify-between py-2.5">
             <dt className="text-navy">Хранилище фото</dt>
-            <dd className="font-semibold text-navy">{s3 ? "S3" : "Локально (UPLOADS_DIR)"}</dd>
+            <dd className="font-medium text-navy">{s3 ? "S3" : "Локально (UPLOADS_DIR)"}</dd>
           </div>
         </dl>
       </Panel>

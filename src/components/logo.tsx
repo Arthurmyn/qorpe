@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 
 /** Original Qorpe mark: a quilted diamond (korpe = quilted blanket) inside a rounded tile. */
@@ -11,12 +12,32 @@ export function LogoMark(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Compact logo for the admin: same ornament and serif wordmark as the storefront. */
 export function Logo({ className = "", tone = "brand" }: { className?: string; tone?: "brand" | "light" }) {
+  return <StoreLogo className={className} tone={tone} compact />;
+}
+
+/**
+ * Storefront logo: the brand ornament (public/logo-mark-128.png) next to a serif wordmark.
+ * `tone="light"` is for dark backgrounds (footer).
+ */
+export function StoreLogo({ className = "", tone = "brand", compact = false }: { className?: string; tone?: "brand" | "light"; compact?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <LogoMark className="h-8 w-8 shrink-0" />
+      <span className={tone === "light" ? "shrink-0 rounded-lg bg-white p-1" : "shrink-0"}>
+        <Image
+          src="/logo-mark-128.png"
+          alt=""
+          width={59}
+          height={59}
+          priority
+          className={`object-contain ${compact ? "h-8 w-8" : "h-[42px] w-[42px] max-lg:h-8 max-lg:w-8"}`}
+        />
+      </span>
       <span
-        className={`text-[26px] font-extrabold leading-none tracking-[-0.035em] ${
+        className={`font-sans font-bold leading-none tracking-[-0.03em] ${
+          compact ? "text-[22px]" : "text-[30px] max-lg:text-[24px]"
+        } ${
           tone === "light" ? "text-white" : "text-brand"
         }`}
       >
