@@ -3,6 +3,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { io } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { clearRateLimit, hitRateLimit, peekRateLimit } from "@/lib/rate-limit";
 
 /**
  * Single super-admin. Credentials come from env (ADMIN_PASSWORD), the session is a
@@ -71,42 +72,25 @@ export async function requireAdmin(): Promise<void> {
   if (!(await isAdmin())) redirect("/aikerrim/login");
 }
 
-// --- Login throttling (in-memory, per process: enough to stop online guessing on a single node) ---
+// --- Login throttling (database-backed, per client address) ---
 
 const MAX_FAILURES = 5;
 const WINDOW_MS = 15 * 60 * 1000;
-const failures = new Map<string, { count: number; resetAt: number }>();
 
-async function clientKey(): Promise<string> {
+async function loginKey(): Promise<string> {
   const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  return `login:${ip}`;
 }
 
 export async function isLoginBlocked(): Promise<boolean> {
-  const entry = failures.get(await clientKey());
-  if (!entry) return false;
-  if (entry.resetAt < Date.now()) {
-    failures.delete(await clientKey());
-    return false;
-  }
-  return entry.count >= MAX_FAILURES;
+  return peekRateLimit(await loginKey(), MAX_FAILURES);
 }
 
 export async function recordLoginFailure(): Promise<void> {
-  const key = await clientKey();
-  const now = Date.now();
-  if (failures.size > 5000) {
-    for (const [k, v] of failures) if (v.resetAt < now) failures.delete(k);
-    if (failures.size > 5000) failures.clear();
-  }
-  const entry = failures.get(key);
-  if (!entry || entry.resetAt < now) {
-    failures.set(key, { count: 1, resetAt: now + WINDOW_MS });
-  } else {
-    entry.count += 1;
-  }
+  await hitRateLimit(await loginKey(), MAX_FAILURES, WINDOW_MS);
 }
 
 export async function clearLoginFailures(): Promise<void> {
-  failures.delete(await clientKey());
+  await clearRateLimit(await loginKey());
 }

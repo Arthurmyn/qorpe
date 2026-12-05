@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model Category {
@@ -120,4 +120,11 @@ model Banner {
 model SiteSetting {
   key   String @id
   value String
+}
+
+/// Fixed-window counters for login and order throttling. Stored in the database so limits hold across serverless instances.
+model RateLimit {
+  key      String   @id
+  count    Int
+  resetAt  DateTime
 }

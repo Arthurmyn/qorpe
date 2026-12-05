@@ -5,14 +5,14 @@
 
 - **Витрина**: `/ru`, `/kk`: главная с баннерами, каталог с фильтрами (цена, категория, материал, размер, цвет, скидка, наличие), поиск по названию и описанию (с историей), карточка товара, избранное, корзина, оформление без регистрации.
 - **Админка**: `/aikerrim` (один суперадмин): обзор, товары (несколько фото, автоматическая скидка, характеристики текстиля, черновик/публикация), категории с иконками, заказы со статусами, клиенты (только контакты из заказов), аналитика по реальным данным, настройки (баннеры, поисковый индекс).
-- **Стек**: Next.js 16 (App Router, Cache Components), TypeScript, Tailwind 4, Prisma 7 + SQLite, sharp, zod.
+- **Стек**: Next.js 16 (App Router, Cache Components), TypeScript, Tailwind 4, Prisma 7 + PostgreSQL, sharp, zod.
 
 ## Запуск
 
 ```bash
 npm install            # также выполнит prisma generate
 # создайте файл .env.local и заполните переменные (см. таблицу ниже)
-npm run db:migrate     # создаёт/обновляет БД (dev.db), нужно после каждого обновления проекта
+npm run db:migrate     # применяет миграции к PostgreSQL, нужно после каждого обновления проекта
 npm run dev
 ```
 
@@ -26,13 +26,13 @@ npm run dev
 
 | Переменная | Назначение |
 | --- | --- |
-| `DATABASE_URL` | `file:./dev.db` (SQLite) |
+| `DATABASE_URL` | строка подключения PostgreSQL (Neon, Vercel Postgres, локальный Docker). Для миграций используется `DATABASE_URL_UNPOOLED`/`DIRECT_URL`, если они заданы |
 | `ADMIN_PASSWORD` | пароль суперадмина (длинный, случайный) |
 | `SESSION_SECRET` | секрет подписи сессии, 32+ символа: `openssl rand -base64 32` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | номер WhatsApp цифрами, например `77001234567` |
 | `NEXT_PUBLIC_PHONE_NUMBER` | телефон для кнопки «Позвонить» |
 | `NEXT_PUBLIC_SITE_URL` | публичный адрес сайта для canonical, sitemap, Open Graph и JSON-LD. По умолчанию `https://qorpe.kz`; для локальной разработки задайте свой. Читается на этапе сборки |
-| `STORAGE_DRIVER` | `local` (по умолчанию) или `s3` |
+| `STORAGE_DRIVER` | `local` (по умолчанию), `blob` (Vercel Blob, выбирается сам при наличии `BLOB_READ_WRITE_TOKEN`) или `s3` |
 | `UPLOADS_DIR` | папка для фото при `local` (по умолчанию `./uploads`) |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_PUBLIC_URL` | при `STORAGE_DRIVER=s3` (AWS S3, Cloudflare R2 и т. п.) |
 
@@ -45,9 +45,9 @@ npm run dev
 
 ## Продакшен
 
-- SQLite хранится в файле: нужен постоянный диск. На serverless-хостинге перейдите на Postgres (смена `provider` в `prisma/schema.prisma` и адаптера в `src/lib/db.ts`).
+- База: PostgreSQL. Пошаговый деплой на Vercel и домен qorpe.kz см. в `DEPLOY.md`.
 - Задайте надёжные `ADMIN_PASSWORD` и `SESSION_SECRET`.
-- Лимит попыток входа хранится в памяти процесса: при нескольких инстансах вынесите его во внешнее хранилище.
+- Лимиты попыток входа и заказов хранятся в таблице `RateLimit` (работают на нескольких инстансах).
 - `npm run build && npm start`. Сборка читает БД (каталог попадает в статическую оболочку), поэтому миграции применяйте до сборки.
 
 ## SEO и домен qorpe.kz

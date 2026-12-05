@@ -1,107 +1,54 @@
-# Деплой Qorpe на qorpe.kz (VPS)
+# Деплой Qorpe на Vercel (домен qorpe.kz)
 
-Qorpe это Node.js-приложение с базой SQLite и загрузкой фото, поэтому ему нужен сервер с постоянным диском. GitHub Pages не подходит.
+Приложению нужны три внешние вещи: база PostgreSQL, хранилище фото и переменные окружения. Все три подключаются в панели Vercel.
 
-Что понадобится: VPS (Ubuntu 22.04/24.04, 1 ГБ RAM достаточно), доступ к DNS домена qorpe.kz.
+## 1. База данных (PostgreSQL)
 
-## 1. DNS
+1. В проекте Vercel: **Storage → Create Database → Neon (Postgres)** (или Marketplace → Neon/Supabase) и подключите к проекту для окружений Production и Preview.
+2. Vercel сам добавит переменные `DATABASE_URL` и `DATABASE_URL_UNPOOLED` (или `POSTGRES_URL` и `POSTGRES_URL_NON_POOLING`). Приложение понимает оба набора, ничего переименовывать не нужно.
+3. Таблицы создаются автоматически: команда сборки `vercel-build` выполняет `prisma migrate deploy`, потом `next build`.
 
-У регистратора домена создайте записи:
+## 2. Хранилище фото
 
-| Тип | Имя | Значение |
-| --- | --- | --- |
-| A | `@` | IP вашего VPS |
-| A | `www` | IP вашего VPS |
+**Storage → Create → Blob**, подключите к проекту. Vercel добавит `BLOB_READ_WRITE_TOKEN`, и фото автоматически пойдут в Blob (`STORAGE_DRIVER` задавать не нужно). Вместо Blob можно S3/R2: `STORAGE_DRIVER=s3` и переменные `S3_*` (см. README).
 
-## 2. Сервер
+## 3. Переменные окружения
 
-```bash
-# Node 22 LTS и Caddy (HTTPS автоматически)
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt install -y nodejs git caddy build-essential python3
+**Settings → Environment Variables** (Production):
 
-sudo mkdir -p /srv/qorpe && sudo chown $USER /srv/qorpe
-git clone https://github.com/Arthurmyn/qorpe.git /srv/qorpe && cd /srv/qorpe
-mkdir -p /srv/qorpe-data/uploads
-```
+| Переменная | Значение |
+| --- | --- |
+| `ADMIN_PASSWORD` | длинный случайный пароль для входа в `/aikerrim` |
+| `SESSION_SECRET` | `openssl rand -base64 32` (минимум 32 символа) |
+| `NEXT_PUBLIC_SITE_URL` | `https://qorpe.kz` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_PHONE_NUMBER` | необязательно: номера теперь меняются в админке (Настройки → Контакты), переменные служат запасным вариантом |
 
-Файл `/srv/qorpe/.env.local` (значения свои):
+Секреты нигде, кроме Vercel, не храните и в git не коммитьте.
 
-```
-DATABASE_URL=file:/srv/qorpe-data/qorpe.db
-UPLOADS_DIR=/srv/qorpe-data/uploads
-ADMIN_PASSWORD=<длинный случайный пароль>
-SESSION_SECRET=<openssl rand -base64 32>
-NEXT_PUBLIC_SITE_URL=https://qorpe.kz
-NEXT_PUBLIC_WHATSAPP_NUMBER=77XXXXXXXXX
-NEXT_PUBLIC_PHONE_NUMBER=+77XXXXXXXXX
-```
+## 4. Домен
 
-Сборка (миграции до сборки, потому что сборка читает БД):
+**Settings → Domains → Add `qorpe.kz`** (и `www.qorpe.kz` с редиректом на основной). Vercel покажет DNS-записи: обычно `A 76.76.21.21` для `@` и `CNAME cname.vercel-dns.com` для `www`. Добавьте их у регистратора домена, HTTPS-сертификат выпустится сам. Файл `CNAME` в репозитории нужен только для GitHub Pages, его можно удалить.
+
+## 5. Деплой и первый вход
+
+Каждый push в `main` собирает и выкатывает сайт. После первой успешной сборки откройте `https://qorpe.kz/aikerrim`, войдите паролем, на странице «Категории» нажмите «Добавить стандартные категории», загрузите товары и баннеры, проверьте «Настройки → Контакты».
+
+## Локальная разработка
+
+Нужен PostgreSQL. Самый простой вариант:
 
 ```bash
-npm ci
-npm run db:migrate
-npm run build
+docker run --name qorpe-pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16
+echo 'DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres' >> .env.local
+npm run db:migrate && npm run dev
 ```
 
-## 3. Запуск как сервис
+## Что проверить после запуска
 
-`/etc/systemd/system/qorpe.service`:
+- Google Search Console и Яндекс Вебмастер: добавить сайт, отправить `https://qorpe.kz/sitemap.xml`.
+- Сделать тестовый заказ, убедиться, что он сохраняется и открывается WhatsApp с верным номером.
+- Хранилище Blob и база на тарифе Hobby имеют лимиты: следите за их использованием в панели Vercel.
 
-```
-[Unit]
-Description=Qorpe
-After=network.target
+## Альтернатива: свой VPS
 
-[Service]
-WorkingDirectory=/srv/qorpe
-EnvironmentFile=/srv/qorpe/.env.local
-ExecStart=/usr/bin/npm start -- -p 3000 -H 127.0.0.1
-Restart=always
-User=www-data
-Group=www-data
-
-[Install]
-WantedBy=multi-user.target
-```
-
-```bash
-sudo chown -R www-data:www-data /srv/qorpe /srv/qorpe-data
-sudo systemctl enable --now qorpe
-```
-
-## 4. HTTPS через Caddy
-
-`/etc/caddy/Caddyfile`:
-
-```
-www.qorpe.kz {
-    redir https://qorpe.kz{uri} permanent
-}
-qorpe.kz {
-    encode zstd gzip
-    reverse_proxy 127.0.0.1:3000
-}
-```
-
-```bash
-sudo systemctl reload caddy
-```
-
-Сертификат Let's Encrypt выпустится сам, когда DNS начнёт указывать на сервер. Откройте https://qorpe.kz/aikerrim, зайдите паролем, на странице «Категории» добавьте стандартные категории, загрузите товары и баннеры.
-
-## 5. Обновление сайта
-
-```bash
-cd /srv/qorpe && git pull && npm ci && npm run db:migrate && npm run build && sudo systemctl restart qorpe
-```
-
-## 6. Бэкапы
-
-Копируйте `/srv/qorpe-data/qorpe.db` и `/srv/qorpe-data/uploads` (например, ежедневным cron в другое место).
-
-## После запуска
-
-- Добавьте сайт в Google Search Console и Яндекс Вебмастер, отправьте `https://qorpe.kz/sitemap.xml`.
-- Если захотите Vercel вместо VPS: нужен Postgres вместо SQLite и `STORAGE_DRIVER=s3` (см. README).
+Подойдёт любой сервер с Node 22 и PostgreSQL: `npm ci && npm run db:migrate && npm run build && npm start` за Caddy/nginx с HTTPS, фото можно хранить локально (`UPLOADS_DIR`, постоянный диск).

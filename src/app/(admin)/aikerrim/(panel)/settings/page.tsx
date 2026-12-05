@@ -18,7 +18,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/aikerri
   const reindexed = first(sp.reindexed);
   const banners = await db.banner.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }] });
   const contacts = await getContacts();
-  const s3 = process.env.STORAGE_DRIVER === "s3";
+  const storage =
+    process.env.STORAGE_DRIVER === "s3"
+      ? "S3"
+      : process.env.STORAGE_DRIVER === "blob" || (!process.env.STORAGE_DRIVER && process.env.BLOB_READ_WRITE_TOKEN)
+        ? "Vercel Blob"
+        : "Локально (UPLOADS_DIR)";
 
   return (
     <div className="space-y-5">
@@ -89,7 +94,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/aikerri
         <dl className="divide-y divide-line text-sm">
           <div className="flex items-center justify-between py-2.5">
             <dt className="text-navy">Хранилище фото</dt>
-            <dd className="font-normal text-navy">{s3 ? "S3" : "Локально (UPLOADS_DIR)"}</dd>
+            <dd className="font-normal text-navy">{storage}</dd>
           </div>
         </dl>
       </Panel>

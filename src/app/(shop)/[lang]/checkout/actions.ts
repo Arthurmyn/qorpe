@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { db } from "@/lib/db";
+import { hitRateLimit } from "@/lib/rate-limit";
 import { normalizePhone, orderSchema } from "@/lib/validation";
 
 export type CheckoutState = {
@@ -16,26 +17,14 @@ export type CheckoutState = {
   unavailableIds?: number[];
 };
 
-// Per-process throttle: stops a script from flooding the orders table from one address.
+// Database-backed throttle: stops a script from flooding the orders table from one address.
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_ORDERS_PER_WINDOW = 5;
-const recent = new Map<string, number[]>();
 
 async function throttled(): Promise<boolean> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
-  const now = Date.now();
-  if (recent.size > 5000) {
-    for (const [k, v] of recent) if (v.every((t) => now - t >= WINDOW_MS)) recent.delete(k);
-    if (recent.size > 5000) recent.clear();
-  }
-  const hits = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (hits.length >= MAX_ORDERS_PER_WINDOW) {
-    recent.set(ip, hits);
-    return true;
-  }
-  recent.set(ip, [...hits, now]);
-  return false;
+  return hitRateLimit(`order:${ip}`, MAX_ORDERS_PER_WINDOW, WINDOW_MS);
 }
 
 export async function createOrder(_prev: CheckoutState, formData: FormData): Promise<CheckoutState> {
