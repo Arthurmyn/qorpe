@@ -1,11 +1,11 @@
-import { BoxesIcon, HeadsetIcon, ShieldCheckIcon, TruckIcon } from "@/components/icons";
+import { BoxesIcon, FactoryIcon, HeadsetIcon, ShieldCheckIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export function Benefits({ lang }: { lang: Locale }) {
   const d = getDictionary(lang);
   const items = [
-    { icon: TruckIcon, title: d.benefit1Title, text: d.benefit1Text },
+    { icon: FactoryIcon, title: d.benefit1Title, text: d.benefit1Text },
     { icon: BoxesIcon, title: d.benefit2Title, text: d.benefit2Text },
     { icon: ShieldCheckIcon, title: d.benefit3Title, text: d.benefit3Text },
     { icon: HeadsetIcon, title: d.benefit4Title, text: d.benefit4Text },
