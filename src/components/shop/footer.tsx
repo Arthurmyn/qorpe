@@ -19,7 +19,7 @@ export async function Footer({ lang }: { lang: Locale }) {
       <div className="mx-auto grid max-w-[1560px] gap-7 px-5 py-7 sm:px-6 md:grid-cols-[1.6fr_1fr_1fr] lg:px-10">
         <div className="space-y-3.5">
           <StoreLogo />
-          <p className="max-w-[34ch] whitespace-pre-line text-base text-muted">{d.heroSubtitle}</p>
+          <p className="max-w-[34ch] whitespace-pre-line text-base text-muted">{d.tagline}</p>
           <div className="flex flex-col items-start gap-2.5 pt-1">
             {wa && (
               <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-base font-medium text-ink hover:text-brand">

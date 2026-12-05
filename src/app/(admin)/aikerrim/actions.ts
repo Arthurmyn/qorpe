@@ -274,10 +274,10 @@ export async function deleteCategory(formData: FormData): Promise<void> {
 
 const DEFAULT_CATEGORIES = [
   { slug: "korpe", nameRu: "Корпе", nameKk: "Көрпе", icon: "korpe" },
-  { slug: "odeyala", nameRu: "Одеяла", nameKk: "Көрпелер (одеял)", icon: "blankets" },
+  { slug: "odeyala", nameRu: "Одеяла", nameKk: "Көрпелер", icon: "blankets" },
   { slug: "podushki", nameRu: "Подушки", nameKk: "Жастықтар", icon: "pillows" },
   { slug: "postelnoe-belyo", nameRu: "Постельное бельё", nameKk: "Төсек жаймалары", icon: "bedding" },
-  { slug: "pokryvala", nameRu: "Покрывала", nameKk: "Жабындар", icon: "bedspreads" },
+  { slug: "pokryvala", nameRu: "Покрывала", nameKk: "Төсек жапқыштары", icon: "bedspreads" },
   { slug: "pledy", nameRu: "Пледы", nameKk: "Пледтер", icon: "plaids" },
   { slug: "matrasy", nameRu: "Матрасы", nameKk: "Матрастар", icon: "mattresses" },
   { slug: "tekstil-optom", nameRu: "Текстиль оптом", nameKk: "Көтерме тоқыма", icon: "wholesale" },
