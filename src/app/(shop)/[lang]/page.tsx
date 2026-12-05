@@ -6,6 +6,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Benefits } from "@/components/shop/benefits";
 import { CategoryTiles } from "@/components/shop/category-tiles";
+import { Advantages } from "@/components/shop/advantages";
 import { Clients } from "@/components/shop/clients";
 import { Hero } from "@/components/shop/hero";
 import { HomeSidebar } from "@/components/shop/home-sidebar";
@@ -95,6 +96,7 @@ async function Home({ lang }: { lang: Locale }) {
           )}
         </section>
 
+        <Advantages lang={lang} />
         <Clients lang={lang} />
       </div>
     </div>

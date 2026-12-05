@@ -30,7 +30,13 @@ import {
   ShoppingCart,
   SlidersHorizontal,
   Trash2,
+  Droplets,
   Factory,
+  Flower2,
+  Leaf,
+  Shield,
+  Thermometer,
+  Wind,
   Truck,
   Users,
   X,
@@ -53,6 +59,12 @@ export const PhoneIcon = (p: IconProps) => <Phone strokeWidth={STROKE} {...p} />
 export const PlusIcon = (p: IconProps) => <Plus strokeWidth={STROKE} {...p} />;
 export const MinusIcon = (p: IconProps) => <Minus strokeWidth={STROKE} {...p} />;
 export const TruckIcon = (p: IconProps) => <Truck strokeWidth={STROKE} {...p} />;
+export const LeafIcon = (p: IconProps) => <Leaf strokeWidth={STROKE} {...p} />;
+export const AllergyFreeIcon = (p: IconProps) => <Flower2 strokeWidth={STROKE} {...p} />;
+export const ThermoIcon = (p: IconProps) => <Thermometer strokeWidth={STROKE} {...p} />;
+export const DropletsIcon = (p: IconProps) => <Droplets strokeWidth={STROKE} {...p} />;
+export const AirflowIcon = (p: IconProps) => <Wind strokeWidth={STROKE} {...p} />;
+export const DurableIcon = (p: IconProps) => <Shield strokeWidth={STROKE} {...p} />;
 export const FactoryIcon = (p: IconProps) => <Factory strokeWidth={STROKE} {...p} />;
 export const BoxesIcon = (p: IconProps) => <BadgePercent strokeWidth={STROKE} {...p} />;
 export const ShieldCheckIcon = (p: IconProps) => <ShieldCheck strokeWidth={STROKE} {...p} />;
